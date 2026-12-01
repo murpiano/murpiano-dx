@@ -2,134 +2,109 @@
 
 ## When to read
 
-Read this skill when:
-- the user asks to add, update, or create a logo/icon for a project, or
-- a new project is being initialized and needs brand assets.
+User asks to add, set up, or integrate a logo/icon for a project
+("добавь логотип", "add logo", "set up logo", "внедри логотип", etc.).
 
 ## Concept
 
-Every murpiano project uses the same visual system: the black cat sitting on
-piano keys, with a round tail-tip that holds an app-specific symbol. The cat
-body and the piano keys are **never redesigned**. Only the content of the tail
-circle changes per project — that content is what identifies the app.
+Every murpiano project uses two logo files:
 
-This produces two distinct assets from the same visual:
+| File | Role |
+|------|------|
+| `<name>.png` | Full brand icon — the product's face. Left panel of installer, mobile app icon, about screen. |
+| `<name-logo>.png` | Round logo — used everywhere small: desktop shortcut, Start menu, system tray, right panel of installer, installer's initial language-selection window. |
 
-### 1. App icon (`<app-name>.png`)
+The owner generates these two files using the factory workflow
+(`murpiano-brand/logo/factory/INSTRUCTIONS.md`) and places them in the project manually.
+The agent's job is to tell the owner where to put them and wire them into the right places in the code.
 
-The full composition: cat + piano keys + tail circle with the app symbol.
-Rendered on a white background, with rounded-rectangle outer border (same
-rounding as the icon-mark reference in `murpiano-brand`).
+## Step 1 — Create the folder
 
-**Used for:**
-- App cover / store listing banner
-- Left-side image in the installer window (NSIS, Inno Setup, etc.)
-- Any "about this app" splash that shows a large graphic
+Create `resources/logo/` at the project root if it does not exist.
 
-### 2. Logo (`<app-name>-logo.png`)
+Determine the project's short name (from `package.json` → `name`, or ask the owner).
+Call it `<name>`.
 
-Standalone app icon: white background, app-specific symbol centered and
-filling most of the frame. May include one accent color. Used everywhere
-the full cat composition is too detailed at small sizes.
+Tell the owner:
 
-**Used for:**
-- System tray icon
-- Start menu / taskbar icon
-- Desktop shortcut icon
-- Right-side image in the installer window
-- Installer wizard's header / initial screen
-- Any small-format icon slot (16×16 through 256×256)
+> I created `resources/logo/`. Place two files there:
+> - `<name>.png` — the full brand icon (cat + piano composition)
+> - `<name-logo>.png` — the round logo (the tail circle symbol on white background)
+>
+> Let me know when the files are ready.
 
-## Folder structure
+Wait for confirmation before continuing.
 
-```
-logo/
-  <app-name>.png          ← full cat (app icon / cover)
-  <app-name>-logo.png     ← tail circle only (tray, shortcuts, installer)
-  source/                 ← optional: .psd / .ai / .svg source files
-    <app-name>.psd
-```
+## Step 2 — Detect project type and plan integration
 
-Place `logo/` at the project root. If the project already has an `assets/`
-or `resources/` folder with a logo, ask the owner before moving anything.
+Once the owner confirms the files are in place, detect the stack by reading:
+- `package.json` — `main`, `build`, dependencies (look for `electron`, `electron-builder`, `capacitor`, `react-native`, etc.)
+- Presence of `electron-builder.yml` / `electron-builder.json`
+- Presence of `capacitor.config.ts` / `app.json` (React Native / Expo)
+- Presence of installer scripts (`*.iss`, `*.nsi`, `*.nsh`)
 
-## Naming convention
+Based on what you find, list the integration points and ask the owner to confirm:
 
-Use the project's short name in lowercase with hyphens:
-- `copycat.png` / `copycat-logo.png`
-- `nmea2ip.png` / `nmea2ip-logo.png`
-- `calibration.png` / `calibration-logo.png`
+> Here's where I'll integrate the logo files. Confirm and I'll implement:
+>
+> **`<name>.png`** (full icon):
+> - [list detected uses, e.g. electron-builder `win.icon`, installer left panel, etc.]
+>
+> **`<name-logo>.png`** (round logo):
+> - [list detected uses, e.g. tray icon, installer right panel, language window, desktop shortcut, Start menu]
+>
+> Anything to add or skip?
 
-## Tail circle content
+## Step 3 — Implement
 
-The symbol inside the circle is **provided by the owner per project**.
-Before creating or updating assets, ask (or confirm from context) what goes
-in the tail circle. The owner will describe it or attach a reference image.
-Examples from existing projects:
-- copycat: stack of overlapping documents (clipboard metaphor)
-- nmea2ip: network/conversion arrows
-- murpiano-dx: developer-experience symbol
+After confirmation, wire up each integration point. Common cases:
 
-The base brand (no specific app) uses the Ω (omega) symbol.
+### Electron + electron-builder
 
-## Two-stage workflow
-
-Logo creation is split into two stages:
-
-### Stage 1 — Generate assets (in murpiano-brand)
-
-The image files are produced using AI image generation, guided by:
-
-```
-murpiano-brand/logo/factory/INSTRUCTIONS.md
+`electron-builder.yml` / config in `package.json`:
+```yaml
+win:
+  icon: resources/logo/<name-logo>.png   # tray, Start menu, desktop shortcut
+nsis:
+  installerIcon: resources/logo/<name-logo>.png      # installer initial window (language picker)
+  installerHeaderIcon: resources/logo/<name-logo>.png
+  installerSidebar: resources/logo/<name>.png         # installer left panel
+  uninstallerSidebar: resources/logo/<name>.png
 ```
 
-That file contains the full AI prompt templates for both outputs, visual specs,
-and a checklist. Use it as the brief when generating logos for a new project.
-Reference images in `factory/references/` show three existing app variants.
+Tray in main process (if app uses a tray icon):
+```ts
+const tray = new Tray(path.join(__dirname, '../resources/logo/<name-logo>.png'))
+```
 
-The owner runs Stage 1 manually or with an AI image tool and hands you the
-two PNG files. Do not proceed to Stage 2 until both files are ready.
+### NSIS (`.nsi` / `.nsh`)
 
-### Stage 2 — Integrate into the project (this skill)
+```nsi
+!define MUI_ICON "resources\logo\<name-logo>.png"
+!define MUI_WELCOMEFINISHPAGE_BITMAP "resources\logo\<name>.png"
+!define MUI_UNWELCOMEFINISHPAGE_BITMAP "resources\logo\<name>.png"
+```
 
-Once the owner drops `<app>.png` and `<app>-logo.png` into the project,
-follow the checklist below to wire them into the build, tray, and installer.
+### Inno Setup (`.iss`)
 
-## Source of truth for base assets
+```ini
+[Setup]
+SetupIconFile=resources\logo\<name-logo>.png
+WizardImageFile=resources\logo\<name>.png
+WizardSmallImageFile=resources\logo\<name-logo>.png
+```
 
-The base template lives in `murpiano/murpiano-brand`:
-- `logo/factory/murpiano-brand-original.png` — the composition template
-  (cat + piano + Ω) — base for every new variant
-- `logo/factory/INSTRUCTIONS.md` — Stage 1 AI generation instructions
-- `logo/icon-mark/murpiano-icon-mark.png` — icon-mark reference
-- `logo/icon-mark/source/murpiano-icon-mark.psd` — editable source
+### Mobile (Capacitor / React Native / Expo)
 
-Read `BRAND.md` §3–4 before creating a new variant to understand the
-tail-slot principle and what must never change.
-
-## Sizes to export
-
-| Slot | Size | File |
-|---|---|---|
-| App icon (cover) | 1024×1024 | `<app>.png` |
-| Logo (tray / icon) | 1024×1024 | `<app>-logo.png` |
-| ICO (Windows) | multi-res: 16, 32, 48, 256 | `<app>.ico` (optional) |
-| ICNS (macOS) | 1024×1024 source | `<app>.icns` (optional) |
-
-Always export at 1024×1024 as the master. Downstream tooling (Electron,
-NSIS, Inno Setup) derives smaller sizes automatically. The ICO/ICNS files
-are only needed if the platform-specific packager cannot derive them from
-the PNG.
+For mobile, `<name>.png` is the app icon source. Point the platform's icon tool at it:
+- Capacitor: `capacitor.config.ts` → `appId`, then run `npx @capacitor/assets generate --iconBackgroundColor '#ffffff' --iconBackgroundColorDark '#ffffff'` with `resources/logo/<name>.png` as source.
+- Expo: `app.json` → `"icon": "./resources/logo/<name>.png"`
 
 ## Checklist
 
-- [ ] Confirm the tail circle content with the owner (description or reference image)
-- [ ] Create `logo/` at the project root
-- [ ] Place `<app>.png` (full cat) and `<app>-logo.png` (circle only)
-- [ ] Place source file in `logo/source/` if available
-- [ ] Verify file names match the project's short name in lowercase
-- [ ] Add `logo/source/*.psd` (or `.ai`) to `.gitignore` if binary source
-      files should not be committed (ask the owner)
-- [ ] Record the tail-circle content decision in `.agents/` notes so future
-      agents know what symbol this project uses
+- [ ] `resources/logo/` created
+- [ ] Owner told the expected file names; files confirmed present
+- [ ] Project type detected
+- [ ] Integration plan shown and confirmed by owner
+- [ ] Each integration point implemented
+- [ ] Build tested locally if possible (at minimum: check that the app starts without path errors)
