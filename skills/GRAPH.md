@@ -37,6 +37,7 @@ flowchart TD
     authorship[frontend-authorship]
     knowledge[knowledge-refresh]
     backendtesting[backend-testing]
+    logo[repo-logo]
 ```
 
 ## Nodes
@@ -152,9 +153,14 @@ flowchart TD
   `repo-init`, `repo-commit`, `repo-readme`, `repo-release`,
   `repo-dependency-security`, `repo-lint-format`, `repo-ci`,
   `repo-containerization`, `repo-hosting`, `repo-tracking`, `repo-cleanup`,
-  `repo-agent-data`. No shared concept tier between them;
+  `repo-agent-data`, `repo-logo`. No shared concept tier between them;
   no `GRAPH.md` needed for this group unless one of them later grows
   children of its own.
+- **`repo-logo`** — domain: creating and integrating the two-asset logo
+  set for a project (`<app>.png` full composition, `<app>-logo.png` tail
+  circle). Stage 1 (AI generation) is guided by
+  `murpiano-brand/logo/factory/INSTRUCTIONS.md`; Stage 2 (project
+  integration) is handled by this skill.
 - **`framework-lint`** — not a domain, a meta-utility: checks `skills/`
   itself for broken links, orphaned skills, and `project-profile.md`
   "Governs" mismatches. Run after any change to the framework's own
