@@ -12,7 +12,10 @@ save decisions and resume setup step by step.
 The shared rules source is `{{ROOT}}/skills/`; editable user overrides are in
 `{{DATA_ROOT}}/rules/`. Initialization — `repo-init`, branches,
 commits and PRs — `repo-commit`, README and metadata — `repo-readme`, releases and CI —
-`repo-release`. For requested migration of existing agent files out of a project's
+`repo-release`. Adding or updating the "Authored by murpiano" badge (authorship,
+авторство, авторская подпись) in any project — `frontend-authorship`: the badge
+is a branded interactive component (cat chases cursor), not a copyright line;
+read the skill before writing any code. For requested migration of existing agent files out of a project's
 published tree, use `repo-agent-data`; to scan or clean agent-development traces and
 secrets before publishing, use `repo-cleanup` — its pre-commit scan is installed
 automatically for a tracked project. Walking, resuming, or continuing the project's
