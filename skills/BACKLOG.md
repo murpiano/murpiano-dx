@@ -5,6 +5,11 @@ from `skills/DELEGATION-MODEL.md`. Move an item here instead of letting
 it live only in a conversation; remove it once it's actually done
 (mention the skill/file that resolved it, don't just delete silently).
 
+- **README header: logo + name side by side.** For public repos, show the square
+  app icon (rounded corners) next to the project name at the top of README, then
+  screenshots and description below. Use HTML table for reliable layout on GitHub.
+  Should be part of `repo-readme` skill. Discussed 2026-12-02.
+
 - **Raise `copycat`'s audit gate from `critical` to `high` once Electron
   is upgraded.** `copycat` still ships Electron 32; its 7 remaining
   `npm audit` findings are all Electron's own advisories, fixed only by
