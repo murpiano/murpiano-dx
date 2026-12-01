@@ -28,9 +28,9 @@ rounding as the icon-mark reference in `murpiano-brand`).
 
 ### 2. Logo (`<app-name>-logo.png`)
 
-Only the tail circle: solid black background, the app symbol centered and
-white (or the brand's secondary accent color if the symbol carries color,
-as in the A↔F arrows example).
+Standalone app icon: white background, app-specific symbol centered and
+filling most of the frame. May include one accent color. Used everywhere
+the full cat composition is too detailed at small sizes.
 
 **Used for:**
 - System tray icon
