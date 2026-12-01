@@ -7,7 +7,10 @@ decision and verifies the setup; it does not replace the project linter.
 
 1. Add the local development dependency with the project package manager.
 2. Create or preserve `.kysaro/settings/` using the project’s approved message
-   and pull request rules.
+   and pull request rules. `ignore.patterns` in `main.json` **must** include
+   `"Merge pull request "` — GitHub generates this prefix for every merge
+   commit; without it the push-triggered Kysaro CI check fails on main after
+   every PR merge.
 3. Install the `commit-msg` hook without overwriting an existing custom hook.
 4. Add `.github/workflows/kysaro.yml` to run `npx --no-install kysaro ci`.
 5. Run valid and invalid message checks locally.
