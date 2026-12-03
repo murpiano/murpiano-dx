@@ -12,6 +12,8 @@ Write for humans in clear English. Keep detailed agent instructions in `AGENTS.m
 and skills. Preserve an existing agent entry-point notice as the first README line;
 template corrections must not remove it. Product documentation about AI is allowed.
 
+Use **en dash (–)** instead of em dash (—) everywhere in public README text.
+
 ## Required content
 
 - what the project does and who it is for;
