@@ -77,6 +77,57 @@ Husky that regenerates its own hook dispatcher (see
 `repo-cleanup/policy.md`, section 6). A workflow committed to the repo
 and enforced server-side has none of those escape paths.
 
+## GitHub Pages demo deployment
+
+For projects that publish a live demo via GitHub Pages, use this workflow shape:
+
+```yaml
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  deployments: write   # required for cleanup step
+
+concurrency:
+  group: pages
+  cancel-in-progress: true  # cancels a running deploy if a newer push arrives
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete old deployments
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ids=$(gh api "repos/${{ github.repository }}/deployments" \
+            -f environment=github-pages --jq '.[].id')
+          for id in $ids; do
+            gh api "repos/${{ github.repository }}/deployments/$id/statuses" \
+              -X POST -f state=inactive 2>/dev/null || true
+            gh api "repos/${{ github.repository }}/deployments/$id" \
+              -X DELETE 2>/dev/null || true
+          done
+
+  build:
+    needs: cleanup
+    # ... build steps, upload-pages-artifact
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+```
+
+**Why:** `actions/deploy-pages` creates a new deployment record on every run;
+GitHub never deletes old ones automatically. Without the `cleanup` job, the
+repo's sidebar accumulates stale deployment entries indefinitely. The cleanup
+runs first, deactivates then deletes all existing records for the
+`github-pages` environment, leaving only the new one after deploy completes.
+
 ## What this skill does not cover
 
 The release-cutting workflow itself (version tags, release notes,
