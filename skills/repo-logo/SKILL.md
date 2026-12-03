@@ -7,13 +7,13 @@ User asks to add, set up, or integrate a logo/icon for a project
 
 ## Two files
 
-| File | Description | Used where |
-|------|-------------|------------|
-| `<name>-logo.png` | App icon — colored background + white symbol (app-store style) | Tray, Start menu, desktop shortcut, taskbar, installer icon, installer right panel, installer language-picker window |
-| `<name>.png` | Full brand icon — cat + piano composition | Installer left sidebar (large image), about/splash screen |
+| File | Used where |
+|------|------------|
+| `<name>-logo.png` | Tray, Start menu, desktop shortcut, taskbar, installer icon, installer right panel, installer language-picker window |
+| `<name>.png` | Installer left sidebar (large image), about/splash screen |
 
-Both files are 1024×1024 px PNG. The owner generates them using
-`murpiano-brand/logo/factory/INSTRUCTIONS.md` and places them manually.
+Both files are 1024×1024 px PNG, provided by the owner.
+The agent does not care about their visual content — just where they go.
 
 ## Step 1 — Create the folder
 
@@ -24,8 +24,8 @@ Read the project name from `package.json` → `name`. Call it `<name>`.
 Tell the owner:
 
 > Created `resources/logo/`. Place two files there:
-> - `<name>-logo.png` — the app icon (colored background + white symbol)
-> - `<name>.png` — the full brand icon (cat + piano)
+> - `<name>-logo.png`
+> - `<name>.png`
 >
 > Let me know when ready.
 
@@ -100,8 +100,7 @@ NSIS requires `.ico` for `MUI_ICON`. Convert first:
 
 ### Mobile (Capacitor / Expo)
 
-For mobile, `<name>-logo.png` is the app icon source (colored background, no transparency —
-required by iOS and Android).
+For mobile, `<name>-logo.png` is the app icon source.
 
 - **Capacitor**: place `<name>-logo.png` as `resources/icon.png`, then run
   `npx @capacitor/assets generate`
