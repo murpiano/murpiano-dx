@@ -10,21 +10,29 @@
      platform only. "platform: all" or untagged = universal: keep for every
      desktop project. Drop the tag comment once you have filled the section.
 
-     Desktop screenshots are landscape and wide — the opposite of mobile.
-     Use a fixed WIDTH, not height, and keep at most two in the header:
+     Put one or two desktop screenshots in the header. Fill the README width:
+     one image uses width="100%"; two side by side use width="49%" each.
+     Keep additional useful screens in "## Screenshots" below.
 
      <p>
-       <img src="docs/screenshot-1.png" width="680">
+       <img src="docs/screenshot-1.png" width="100%">
      </p>
 
-     One shot at width="680" is the usual answer; two side by side only if
-     each still reads at width="340". If the app's value is a change it
+     For two screenshots, use this row instead:
+
+     <p>
+       <img src="docs/screenshot-1.png" width="49%">
+       <img src="docs/screenshot-2.png" width="49%">
+     </p>
+
+     Use two side by side only if each still reads at half the README width.
+     If the app's value is a change it
      makes rather than a screen it shows (a converter, a hotkey utility, a
      watcher), a short GIF or MP4 of it acting is worth more than a still —
      GitHub plays both inline. Keep it under a few MB.
 
-     If more screens are worth showing (different modes, a settings window),
-     keep one in the header and move the rest to "## Screenshots" below.
+     Do not add a rule between the h1 and screenshots: GitHub already draws
+     one under h1. Keep the rule after the screenshot row.
 
      A project with a logo (see repo-logo) puts the logo before the name in
      the h1 tag; resize it to about 256x256 rather than linking the
@@ -33,10 +41,8 @@
 
 <h1><img src="docs/logo.png" width="48" valign="middle"> <Name></h1>
 
----
-
 <p>
-  <img src="docs/screenshot-1.png" width="680">
+  <img src="docs/screenshot-1.png" width="100%">
 </p>
 
 ---
@@ -56,8 +62,8 @@
 [Download](https://github.com/<owner>/<repo>/releases/latest) [Demo](<demo-url>)
 
 <!-- Navigation follows the action links. Link only to headings kept below;
-     separate links with spaces, not dots. -->
-[What you can do](#what-you-can-do) [Install](#install) [Requirements](#requirements) [Rough edges](#rough-edges)
+     separate links with em spaces, not dots. -->
+[What you can do](#what-you-can-do)&emsp;[Install](#install)&emsp;[Requirements](#requirements)&emsp;[Rough edges](#rough-edges)
 
 ## What you can do
 
@@ -70,11 +76,12 @@
 ## Screenshots
 <!-- kind: optional. Only when there are more screens worth showing than fit
      in the header (different modes, settings, a key dialog) — not just more
-     angles of the same screen. Same <img width="..."> pattern as the header;
+     angles of the same screen. Fill the available width here too;
+     renumber this image when using two screenshots in the header;
      drop this heading entirely if the header's shot is enough. -->
 
 <p>
-  <img src="docs/screenshot-2.png" width="680">
+  <img src="docs/screenshot-2.png" width="100%">
 </p>
 
 ## How it works

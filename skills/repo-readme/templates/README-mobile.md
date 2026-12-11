@@ -13,19 +13,20 @@
      platform only; "platform: both" marks cross-platform tooling. Untagged
      content applies to every mobile project. Drop tag comments after filling.
 
-     Screenshots are portrait and tall — do not stack more than 2-3 full-height
-     ones under the header or the fold pushes all text out of view. Put 2-3
-     side by side with a fixed height instead of markdown image syntax:
+     Up to four portrait screenshots may sit together in the header. Use a
+     consistent percentage width so the four images fill the available README
+     width on one row; check the rendered GitHub view. For example:
 
      <p>
-       <img src="docs/screenshot-1.png" height="420">
-       <img src="docs/screenshot-2.png" height="420">
+       <img src="docs/screenshot-1.png" width="24%">
+       <img src="docs/screenshot-2.png" width="24%">
+       <img src="docs/screenshot-3.png" width="24%">
+       <img src="docs/screenshot-4.png" width="24%">
      </p>
 
-     If more screenshots are worth showing (different modes, not just angles
-     of one screen), keep only 1-2 in the header and move the rest to the
-     optional "## Screenshots" section below — don't cram more than 3 into
-     the header row.
+     Put further screenshots in the optional "## Screenshots" section only
+     when they show additional useful screens or modes. Do not add a rule
+     between the h1 and screenshots: GitHub already draws a line under h1.
 
      A project with a logo (see repo-logo) puts the logo before the name in
      the h1 tag. Put Download and Demo links below the badges only when their
@@ -33,11 +34,11 @@
 
 <h1><img src="docs/logo.png" width="48" valign="middle"> <Name></h1>
 
----
-
 <p>
-  <img src="docs/screenshot-1.png" height="420">
-  <img src="docs/screenshot-2.png" height="420">
+  <img src="docs/screenshot-1.png" width="24%">
+  <img src="docs/screenshot-2.png" width="24%">
+  <img src="docs/screenshot-3.png" width="24%">
+  <img src="docs/screenshot-4.png" width="24%">
 </p>
 
 ---
@@ -57,8 +58,8 @@
 [Download](https://github.com/<owner>/<repo>/releases/latest) [Demo](<demo-url>)
 
 <!-- Navigation follows the action links. Link only to headings kept below;
-     separate links with spaces, not dots. -->
-[What you can do](#what-you-can-do) [Install](#install) [Permissions](#permissions) [Rough edges](#rough-edges)
+     separate links with em spaces, not dots. -->
+[What you can do](#what-you-can-do)&emsp;[Install](#install)&emsp;[Permissions](#permissions)&emsp;[Rough edges](#rough-edges)
 
 ## What you can do
 
@@ -68,14 +69,13 @@
 <Paragraph.>
 
 ## Screenshots
-<!-- kind: optional. Only when there are more screens worth showing than fit in the
-     header (different modes, settings, a key dialog) — not just more angles
-     of the same screen. Same side-by-side <img height="..."> pattern as the
-     header; drop this heading entirely if the header's 1-2 shots are enough. -->
+<!-- kind: optional. Only when additional useful screens or modes do not fit
+     in the header. Use the same side-by-side image pattern as the header;
+     drop this heading when the header covers the useful screens. -->
 
 <p>
-  <img src="docs/screenshot-3.png" height="420">
-  <img src="docs/screenshot-4.png" height="420">
+  <img src="docs/screenshot-5.png" width="49%">
+  <img src="docs/screenshot-6.png" width="49%">
 </p>
 
 ## How it works
