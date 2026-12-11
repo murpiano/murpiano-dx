@@ -15,11 +15,12 @@
 
      Up to four portrait screenshots may sit together in the header. Use a
      consistent percentage width so the four images nearly fill the README
-     width on one row. Separate tags with the hair space `&#8202;`;
-     check the rendered GitHub view. For example:
+     width on one row. Copy `screenshot-gap.png` from this template directory to
+     the project’s `docs/` directory. Insert it between screenshots for
+     an exact 2 px gap; check the rendered GitHub view. For example:
 
      <p>
-       <img src="docs/screenshot-1.png" width="24.8%">&#8202;<img src="docs/screenshot-2.png" width="24.8%">&#8202;<img src="docs/screenshot-3.png" width="24.8%">&#8202;<img src="docs/screenshot-4.png" width="24.8%">
+       <img src="docs/screenshot-1.png" width="24.75%"><img src="docs/screenshot-gap.png" width="2" height="1" alt=""><img src="docs/screenshot-2.png" width="24.75%"><img src="docs/screenshot-gap.png" width="2" height="1" alt=""><img src="docs/screenshot-3.png" width="24.75%"><img src="docs/screenshot-gap.png" width="2" height="1" alt=""><img src="docs/screenshot-4.png" width="24.75%">
      </p>
 
      Put further screenshots in the optional "## Screenshots" section only
@@ -33,7 +34,7 @@
 <h1><img src="docs/logo.png" width="48" valign="middle"> <Name></h1>
 
 <p>
-  <img src="docs/screenshot-1.png" width="24.8%">&#8202;<img src="docs/screenshot-2.png" width="24.8%">&#8202;<img src="docs/screenshot-3.png" width="24.8%">&#8202;<img src="docs/screenshot-4.png" width="24.8%">
+  <img src="docs/screenshot-1.png" width="24.75%"><img src="docs/screenshot-gap.png" width="2" height="1" alt=""><img src="docs/screenshot-2.png" width="24.75%"><img src="docs/screenshot-gap.png" width="2" height="1" alt=""><img src="docs/screenshot-3.png" width="24.75%"><img src="docs/screenshot-gap.png" width="2" height="1" alt=""><img src="docs/screenshot-4.png" width="24.75%">
 </p>
 
 ---
@@ -69,7 +70,7 @@
      drop this heading when the header covers the useful screens. -->
 
 <p>
-  <img src="docs/screenshot-5.png" width="49.8%">&#8202;<img src="docs/screenshot-6.png" width="49.8%">
+  <img src="docs/screenshot-5.png" width="49.8%"><img src="docs/screenshot-gap.png" width="2" height="1" alt=""><img src="docs/screenshot-6.png" width="49.8%">
 </p>
 
 ## How it works
