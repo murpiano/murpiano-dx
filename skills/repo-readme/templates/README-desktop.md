@@ -11,9 +11,9 @@
      desktop project. Drop the tag comment once you have filled the section.
 
      Put one or two desktop screenshots in the header. Fill the README width:
-     one image uses width="100%"; two side by side use width="49.8%" each.
+     one image uses width="100%"; two side by side use width="49.6%" each.
      Copy `screenshot-gap.png` from this template directory to the project’s
-     `docs/` directory. Insert it between screenshots for a 2 px gap.
+     `docs/` directory. Insert it between screenshots for a 4 px gap.
      Keep additional useful screens in "## Screenshots" below.
 
      <p>
@@ -23,7 +23,7 @@
      For two screenshots, use this row instead:
 
      <p>
-       <img src="docs/screenshot-1.png" width="49.8%"><img src="docs/screenshot-gap.png" width="2" height="1" alt=""><img src="docs/screenshot-2.png" width="49.8%">
+       <img src="docs/screenshot-1.png" width="49.6%"><img src="docs/screenshot-gap.png" width="4" height="1" alt=""><img src="docs/screenshot-2.png" width="49.6%">
      </p>
 
      Use two side by side only if each still reads at half the README width.
