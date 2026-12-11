@@ -96,7 +96,7 @@ class ReadmeContract(unittest.TestCase):
 
     def test_platform_template_screenshot_rows(self):
         for name, count, width in (('README-desktop.md', 1, '100%'),
-                                   ('README-mobile.md', 4, '25%')):
+                                   ('README-mobile.md', 4, '24.8%')):
             with self.subTest(template=name):
                 template = (ROOT / 'skills/repo-readme/templates' / name).read_text()
                 after_title = template.split('</h1>', 1)[1]
@@ -104,7 +104,7 @@ class ReadmeContract(unittest.TestCase):
                 row = after_title.split('<p>', 1)[1].split('</p>', 1)[0]
                 self.assertEqual(row.count('<img src="docs/screenshot-'), count)
                 self.assertEqual(row.count(f'width="{width}"'), count)
-                self.assertEqual(row.count('><img'), count - 1)
+                self.assertEqual(row.count('>&#8202;<img'), count - 1)
 
     def test_platform_templates_accept_required_app_sections(self):
         for name in ('README-mobile.md', 'README-desktop.md'):
