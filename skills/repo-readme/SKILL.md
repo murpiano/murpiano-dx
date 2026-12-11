@@ -68,8 +68,9 @@ For mobile and desktop READMEs with a logo and screenshots, put no Markdown
 rule immediately after the h1: GitHub already draws one line under it. A rule
 after the screenshot row may separate the header from the description. Keep
 one or two desktop screenshots in the header, sized to fill the README width
-(`width="100%"` for one, `width="49%"` each for two). Up to four portrait
-mobile screenshots may share the header row (`width="24%"` each for four).
+(`width="100%"` for one, `width="50%"` each for two). Up to four portrait
+mobile screenshots may share the header row (`width="25%"` each for four).
+Place adjacent image tags without whitespace so their widths total 100%.
 Put further useful screenshots in `## Screenshots`; omit that section when
 the header shows all useful screens. Check the rendered GitHub view.
 

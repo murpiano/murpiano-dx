@@ -11,7 +11,8 @@
      desktop project. Drop the tag comment once you have filled the section.
 
      Put one or two desktop screenshots in the header. Fill the README width:
-     one image uses width="100%"; two side by side use width="49%" each.
+     one image uses width="100%"; two side by side use width="50%" each.
+     Keep adjacent image tags together without whitespace.
      Keep additional useful screens in "## Screenshots" below.
 
      <p>
@@ -21,8 +22,7 @@
      For two screenshots, use this row instead:
 
      <p>
-       <img src="docs/screenshot-1.png" width="49%">
-       <img src="docs/screenshot-2.png" width="49%">
+       <img src="docs/screenshot-1.png" width="50%"><img src="docs/screenshot-2.png" width="50%">
      </p>
 
      Use two side by side only if each still reads at half the README width.
