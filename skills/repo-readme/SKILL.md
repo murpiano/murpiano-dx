@@ -57,6 +57,13 @@ workflow exists, a Release badge only for a public repository with releases, and
 a License badge only when `LICENSE` exists — the License badge lives in the top
 badge row; never repeat a license link in the footer once it's there.
 
+Below the badges, show a plain `Download` link only when a release or store
+listing offers an installable artifact. Show a `Demo` link beside it only when
+a working public instance can be tried; either link may appear alone. Put the
+README navigation on the next line. Separate action links and navigation links
+with spaces, never middle dots or other divider marks. Link navigation only to
+headings kept in the final README.
+
 Read the user's `rules/readme.md`. Resolve each requested template with
 `bash <murpiano-dx>/sync.sh template --kind readme` or `--kind description`,
 then read the returned file. The general, mobile, and desktop README templates

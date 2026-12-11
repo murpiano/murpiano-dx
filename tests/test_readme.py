@@ -78,6 +78,20 @@ class ReadmeContract(unittest.TestCase):
                 for leaked in ('Bogdan', 'murpiano', 't.me/murpiano'):
                     self.assertNotIn(leaked, bundled)
 
+    def test_header_actions_precede_navigation_without_dot_separators(self):
+        for name in ('README.md', 'README-mobile.md', 'README-desktop.md'):
+            with self.subTest(template=name):
+                template = (ROOT / 'skills/repo-readme/templates' / name).read_text()
+                header = template.split('## What you can do', 1)[0]
+                self.assertIn('Keep Download only', header)
+                self.assertIn('Keep Demo only', header)
+                self.assertLess(header.index('[![License: MIT]'),
+                                header.index('[Download]'))
+                self.assertIn(') [Demo](', header)
+                self.assertLess(header.index('[Demo]'),
+                                header.index('<!-- Navigation follows'))
+                self.assertNotIn(' · ', header)
+
     def test_platform_templates_accept_required_app_sections(self):
         for name in ('README-mobile.md', 'README-desktop.md'):
             with self.subTest(template=name):

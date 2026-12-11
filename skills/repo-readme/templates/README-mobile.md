@@ -27,20 +27,9 @@
      optional "## Screenshots" section below — don't cram more than 3 into
      the header row.
 
-     If a GitHub Release exists, put one plain-text "Download" link next to
-     the app name in the title row — not a shields.io badge/button, that reads
-     as visual noise next to a heading. If the app is published to Google Play
-     or App Store, replace the text link with official store badges instead:
-
-     <a href="https://play.google.com/store/apps/details?id=<package>">
-       <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="60">
-     </a>
-     <a href="https://apps.apple.com/app/id<id>">
-       <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" height="60">
-     </a>
-
      A project with a logo (see repo-logo) puts the logo before the name in
-     the h1 tag. Skip the Download line entirely if nothing is published yet. -->
+     the h1 tag. Put Download and Demo links below the badges only when their
+     destinations work; see the comment beside those links. -->
 
 <h1><img src="docs/logo.png" width="48" valign="middle"> <Name></h1>
 
@@ -62,12 +51,14 @@
 [![Release](https://img.shields.io/github/v/release/<owner>/<repo>?color=informational)](https://github.com/<owner>/<repo>/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
 
-<!-- Download: one plain-text link to GitHub release, or store badges (see top comment).
-     Remove if nothing is published yet. -->
-[Download](https://github.com/<owner>/<repo>/releases/latest)
+<!-- Keep Download only when a release or store listing offers an installable
+     app; link to its download page. Keep Demo only for a working public
+     instance people can try. Omit unavailable links. Separate with spaces. -->
+[Download](https://github.com/<owner>/<repo>/releases/latest) [Demo](<demo-url>)
 
-<!-- Link only to headings you kept below. -->
-[What you can do](#what-you-can-do) · [Install](#install) · [Permissions](#permissions) · [Rough edges](#rough-edges)
+<!-- Navigation follows the action links. Link only to headings kept below;
+     separate links with spaces, not dots. -->
+[What you can do](#what-you-can-do) [Install](#install) [Permissions](#permissions) [Rough edges](#rough-edges)
 
 ## What you can do
 
@@ -106,8 +97,8 @@
 
      Don't explain *why* there is no store listing — that's internal trivia,
      not something the reader needs. State what to do, not what's missing.
-     If a "Download" link already sits next to the app name in the header
-     (see the top comment), point to it instead of repeating the URL here. -->
+     If a "Download" link already sits below the badges, point to it
+     instead of repeating the URL here. -->
 
 ### Get the app
 <!-- rename to "### For users" -->

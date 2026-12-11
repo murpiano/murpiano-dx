@@ -40,9 +40,15 @@
 [![Release](https://img.shields.io/github/v/release/<owner>/<repo>?color=informational)](https://github.com/<owner>/<repo>/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
 
-<!-- Add a plain-text link to a live app or published download when one
-     exists. Link only to headings kept below. -->
-[<Anchor>](#<anchor>) · [<Anchor>](#<anchor>)
+<!-- Keep Download only when a release or store listing offers something to
+     install. Link to the actual download page. Keep Demo only when a working
+     public instance can be tried. Omit either link when unavailable. Separate
+     links with spaces, not dots. -->
+[Download](https://github.com/<owner>/<repo>/releases/latest) [Demo](<demo-url>)
+
+<!-- Navigation follows the action links. Link only to headings kept below;
+     separate links with spaces, not dots. -->
+[<Anchor>](#<anchor>) [<Anchor>](#<anchor>)
 
 ## What you can do
 <!-- Universal. For personal-brand, rename to "## About" and describe the
