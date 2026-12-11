@@ -72,8 +72,8 @@ width (`width="100%"` for one, `width="49.8%"` each for two). Up to four
 portrait mobile screenshots may share the header row (`width="24.75%"` each
 for four). Insert a transparent 2 × 1 px `docs/screenshot-gap.png` image
 between screenshots, with `width="2" height="1" alt=""` and no spaces or line
-breaks between tags. Copy it from this skill’s `templates/screenshot-gap.png`. Check that the last
-image remains on the same row at GitHub's rendered README width.
+breaks between tags. Copy it from this skill’s
+`templates/screenshot-gap.png`. Check that the last image remains on the same row at GitHub's rendered README width.
 Put further useful screenshots in `## Screenshots`; omit that section when
 the header shows all useful screens. Check the rendered GitHub view.
 
