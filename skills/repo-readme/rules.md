@@ -47,6 +47,11 @@ a public repository and at least one published release. The License badge
 requires a `LICENSE` file; it belongs in the top badge row, never the footer.
 Remove stale badges.
 
+After the badge row, keep `Download` only for an available release or store
+listing and `Demo` only for a working public instance. Put navigation below
+them. Separate links with spaces, not middle dots; omit unavailable actions
+and navigation targets.
+
 ## Review
 
 Check links, headings, code fences, spelling, and `git diff --check`. Keep the

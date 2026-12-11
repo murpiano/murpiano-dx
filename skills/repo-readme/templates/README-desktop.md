@@ -26,19 +26,10 @@
      If more screens are worth showing (different modes, a settings window),
      keep one in the header and move the rest to "## Screenshots" below.
 
-     If a GitHub Release exists, put one plain-text "Download" link under
-     the badges — not a shields.io button, that reads as visual noise next
-     to the badge row. If the app is published to the Microsoft Store or
-     Mac App Store, replace the text link with the official store badge:
-
-     <a href="https://apps.microsoft.com/store/detail/<id>">
-       <img src="https://get.microsoft.com/images/en-US%20dark.svg" height="52">
-     </a>
-
      A project with a logo (see repo-logo) puts the logo before the name in
      the h1 tag; resize it to about 256x256 rather than linking the
-     1024x1024 source. Skip the Download line entirely if nothing is
-     published yet. -->
+     1024x1024 source. Put Download and Demo links below the badges only when
+     their destinations work; see the comment beside those links. -->
 
 <h1><img src="docs/logo.png" width="48" valign="middle"> <Name></h1>
 
@@ -59,12 +50,14 @@
 [![Release](https://img.shields.io/github/v/release/<owner>/<repo>?color=informational)](https://github.com/<owner>/<repo>/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
 
-<!-- Download: one plain-text link to the GitHub release, or a store badge
-     (see top comment). Remove if nothing is published yet. -->
-[Download](https://github.com/<owner>/<repo>/releases/latest)
+<!-- Keep Download only when a release or store listing offers an installable
+     app; link to its download page. Keep Demo only for a working public
+     instance people can try. Omit unavailable links. Separate with spaces. -->
+[Download](https://github.com/<owner>/<repo>/releases/latest) [Demo](<demo-url>)
 
-<!-- Link only to headings you kept below. -->
-[What you can do](#what-you-can-do) · [Install](#install) · [Requirements](#requirements) · [Rough edges](#rough-edges)
+<!-- Navigation follows the action links. Link only to headings kept below;
+     separate links with spaces, not dots. -->
+[What you can do](#what-you-can-do) [Install](#install) [Requirements](#requirements) [Rough edges](#rough-edges)
 
 ## What you can do
 
