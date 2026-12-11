@@ -91,6 +91,19 @@ class ReadmeContract(unittest.TestCase):
                 self.assertLess(header.index('[Demo]'),
                                 header.index('<!-- Navigation follows'))
                 self.assertNotIn(' · ', header)
+                navigation = header.split('<!-- Navigation follows', 1)[1].split('-->', 1)[1]
+                self.assertIn(')&emsp;[', navigation)
+
+    def test_platform_template_screenshot_rows(self):
+        for name, count, width in (('README-desktop.md', 1, '100%'),
+                                   ('README-mobile.md', 4, '24%')):
+            with self.subTest(template=name):
+                template = (ROOT / 'skills/repo-readme/templates' / name).read_text()
+                after_title = template.split('</h1>', 1)[1]
+                self.assertNotIn('\n---', after_title.split('<p>', 1)[0])
+                row = after_title.split('<p>', 1)[1].split('</p>', 1)[0]
+                self.assertEqual(row.count('<img src="docs/screenshot-'), count)
+                self.assertEqual(row.count(f'width="{width}"'), count)
 
     def test_platform_templates_accept_required_app_sections(self):
         for name in ('README-mobile.md', 'README-desktop.md'):

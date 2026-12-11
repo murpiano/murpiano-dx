@@ -47,8 +47,8 @@
 [Download](https://github.com/<owner>/<repo>/releases/latest) [Demo](<demo-url>)
 
 <!-- Navigation follows the action links. Link only to headings kept below;
-     separate links with spaces, not dots. -->
-[<Anchor>](#<anchor>) [<Anchor>](#<anchor>)
+     separate links with em spaces, not dots. -->
+[<Anchor>](#<anchor>)&emsp;[<Anchor>](#<anchor>)
 
 ## What you can do
 <!-- Universal. For personal-brand, rename to "## About" and describe the
