@@ -68,6 +68,25 @@ Use [rules.md](rules.md) for details. Never overwrite user templates during an u
 Explicit setup migrates old workspace-level `templates/` files into this skill;
 until then, template lookup still honors the old personal paths.
 
+## Choose a README template
+
+- Mobile app (Android, iOS, Flutter, React Native, KMP): use the personal
+  workspace's `templates/README-mobile.md` when available.
+- Downloadable desktop app (Electron, Tauri, native Windows/macOS/Linux): use
+  the personal workspace's `templates/README-desktop.md` when available.
+- Anything else, including a web app, framework, library/package, or
+  descriptive page: use the general `templates/README.md`.
+
+The platform templates are personal workspace overrides, not bundled with the
+public distribution. If the matching platform file is unavailable, use the
+general template and adapt only what the project requires. `sync.sh template
+--kind readme` resolves only the general template; select a platform template
+by its actual path. There is no automatic platform detection. For a platform
+template, pass `--template <path> --project-kind app` to `check-readme`.
+Choose Android/iOS/OS-specific content from `platform:` comments manually; the
+checker validates headings, kind tags, placeholders, and footer, not platform
+tags inside sections.
+
 ## Project kind
 
 Before editing, decide the project kind. The template's `kind: ...` tags (below)
@@ -117,8 +136,9 @@ footer unchanged, including an authorship image when present.
 Before completing a README change or committing, opening a PR, or publishing it,
 run `bash <murpiano-dx>/sync.sh check-readme <project> --project-kind <kind>` and
 fix every failure. Use `--template <path>` when the user explicitly selected
-another template. Also review fixed prose, commands, links, and conditional
-sections manually: the checker validates structure, footer, and remaining
+another template or when the platform rule above selects one. Also review
+fixed prose, commands, links, and conditional sections manually: the checker
+validates structure, footer, and remaining
 placeholders, not factual accuracy. Report the selected template path, the
 chosen project kind, and the validation result. Never claim template compliance
 when validation fails.
