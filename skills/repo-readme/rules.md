@@ -55,9 +55,11 @@ without middle dots; omit unavailable actions and navigation targets.
 For mobile and desktop apps, use the h1 line GitHub renders under the logo and
 name; do not insert an additional `---` before the screenshot row. One or two
 desktop screenshots may nearly fill that row (`100%` for one, `49.8%` each for
-two), or up to four portrait mobile screenshots (`24.8%` each for four).
-Separate adjacent image tags with `&#8202;` to leave a thin visible gap;
-avoid ordinary spaces and line breaks between them. Additional useful
+two), or up to four portrait mobile screenshots (`24.75%` each for four).
+Copy `templates/screenshot-gap.png` into the project’s `docs/` directory.
+Insert `<img src="docs/screenshot-gap.png" width="2" height="1" alt="">`
+between screenshot tags, without ordinary spaces or line breaks. This gives
+a 2 px gap in GitHub’s rendered README. Additional useful
 screens belong in `## Screenshots`. Verify the rendered row fills the README
 width and the navigation links have visible spacing.
 
