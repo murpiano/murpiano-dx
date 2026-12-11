@@ -59,8 +59,8 @@ badge row; never repeat a license link in the footer once it's there.
 
 Read the user's `rules/readme.md`. Resolve each requested template with
 `bash <murpiano-dx>/sync.sh template --kind readme` or `--kind description`,
-then read the returned file. Templates live inside this skill in
-`templates/README.md` and `templates/repository-description.md`. The personal
+then read the returned file. The general, mobile, and desktop README templates
+live inside this skill alongside `templates/repository-description.md`. The personal
 workspace's skill templates take precedence over the distribution's copies.
 Editing those files is enough; no registration or special user phrase is needed.
 An explicitly requested template for the current task takes precedence.
@@ -70,19 +70,19 @@ until then, template lookup still honors the old personal paths.
 
 ## Choose a README template
 
-- Mobile app (Android, iOS, Flutter, React Native, KMP): use the personal
-  workspace's `templates/README-mobile.md` when available.
+- Mobile app (Android, iOS, Flutter, React Native, KMP): use
+  `templates/README-mobile.md`.
 - Downloadable desktop app (Electron, Tauri, native Windows/macOS/Linux): use
-  the personal workspace's `templates/README-desktop.md` when available.
+  `templates/README-desktop.md`.
 - Anything else, including a web app, framework, library/package, or
   descriptive page: use the general `templates/README.md`.
 
-The platform templates are personal workspace overrides, not bundled with the
-public distribution. If the matching platform file is unavailable, use the
-general template and adapt only what the project requires. `sync.sh template
---kind readme` resolves only the general template; select a platform template
-by its actual path. There is no automatic platform detection. For a platform
-template, pass `--template <path> --project-kind app` to `check-readme`.
+All three templates are bundled. For each, prefer the matching file in the
+personal workspace's `skills/repo-readme/templates/` when present; otherwise
+use this skill's distribution copy. `sync.sh template --kind readme` resolves
+only the general template, so select a platform template by its actual path.
+There is no automatic platform detection. For a platform template, pass
+`--template <path> --project-kind app` to `check-readme`.
 Choose Android/iOS/OS-specific content from `platform:` comments manually; the
 checker validates headings, kind tags, placeholders, and footer, not platform
 tags inside sections.
@@ -122,7 +122,7 @@ names and order, static text, footer, and links. Replace placeholders with facts
 verified in the repository. The existing README never overrides the template.
 Apply conditional instructions in the template, such as using CLI instead of API,
 or dropping a section for the chosen kind. Keep the footer exactly as written.
-The distribution's general template uses `Authored by <Author name>`;
+The distribution's three templates use `Authored by <Author name>`;
 replace the placeholder with the verified author or organization.
 The License badge belongs in the top row only.
 Depart from the contract only when the user explicitly requests the exception.

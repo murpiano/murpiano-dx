@@ -70,9 +70,26 @@ class ReadmeContract(unittest.TestCase):
                                           template))
 
     def test_bundled_distribution_template_has_no_personal_contact_details(self):
-        bundled = (ROOT / 'skills/repo-readme/templates/README.md').read_text()
-        for leaked in ('Bogdan', 'murpiano', 't.me/murpiano'):
-            self.assertNotIn(leaked, bundled)
+        for name in ('README.md', 'README-mobile.md', 'README-desktop.md'):
+            with self.subTest(template=name):
+                bundled = (ROOT / 'skills/repo-readme/templates' / name).read_text()
+                self.assertEqual(bundled.strip().splitlines()[-1],
+                                 '<sub>Authored by <Author name></sub>')
+                for leaked in ('Bogdan', 'murpiano', 't.me/murpiano'):
+                    self.assertNotIn(leaked, bundled)
+
+    def test_platform_templates_accept_required_app_sections(self):
+        for name in ('README-mobile.md', 'README-desktop.md'):
+            with self.subTest(template=name):
+                template = (ROOT / 'skills/repo-readme/templates' / name).read_text()
+                headings = [heading for heading, comment in CHECKER.section_comments(template)
+                            if '<' not in heading and
+                            (CHECKER.required_kinds(comment) is None or
+                             'app' in CHECKER.required_kinds(comment))]
+                footer = template.strip().splitlines()[-1].replace('<Author name>', 'Jane Doe')
+                readme = '# Example\n\n' + '\n\n'.join(headings)
+                readme += '\n\n---\n\n' + footer + '\n'
+                self.assertEqual(CHECKER.check(readme, template, kind='app'), [])
 
     def test_general_template_minimum_sections_for_each_project_kind(self):
         template = (ROOT / 'skills/repo-readme/templates/README.md').read_text()
