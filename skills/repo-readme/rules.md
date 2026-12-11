@@ -49,8 +49,15 @@ Remove stale badges.
 
 After the badge row, keep `Download` only for an available release or store
 listing and `Demo` only for a working public instance. Put navigation below
-them. Separate links with spaces, not middle dots; omit unavailable actions
-and navigation targets.
+them. Separate action links with spaces and navigation links with `&emsp;`,
+without middle dots; omit unavailable actions and navigation targets.
+
+For mobile and desktop apps, use the h1 line GitHub renders under the logo and
+name; do not insert an additional `---` before the screenshot row. One or two
+desktop screenshots may fill that row (`100%` for one, `49%` each for two), or
+up to four portrait mobile screenshots (`24%` each for four). Additional useful
+screens belong in `## Screenshots`. Verify the rendered row fills the README
+width and the navigation links have visible spacing.
 
 ## Review
 

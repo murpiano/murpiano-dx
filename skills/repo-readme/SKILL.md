@@ -60,9 +60,18 @@ badge row; never repeat a license link in the footer once it's there.
 Below the badges, show a plain `Download` link only when a release or store
 listing offers an installable artifact. Show a `Demo` link beside it only when
 a working public instance can be tried; either link may appear alone. Put the
-README navigation on the next line. Separate action links and navigation links
-with spaces, never middle dots or other divider marks. Link navigation only to
-headings kept in the final README.
+README navigation on the next line. Separate action links with spaces; separate
+navigation links with `&emsp;` so they stay distinct without middle dots or
+other divider marks. Link navigation only to headings kept in the final README.
+
+For mobile and desktop READMEs with a logo and screenshots, put no Markdown
+rule immediately after the h1: GitHub already draws one line under it. A rule
+after the screenshot row may separate the header from the description. Keep
+one or two desktop screenshots in the header, sized to fill the README width
+(`width="100%"` for one, `width="49%"` each for two). Up to four portrait
+mobile screenshots may share the header row (`width="24%"` each for four).
+Put further useful screenshots in `## Screenshots`; omit that section when
+the header shows all useful screens. Check the rendered GitHub view.
 
 Read the user's `rules/readme.md`. Resolve each requested template with
 `bash <murpiano-dx>/sync.sh template --kind readme` or `--kind description`,
