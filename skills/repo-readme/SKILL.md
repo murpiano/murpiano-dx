@@ -17,11 +17,15 @@ Use **en dash (–)** instead of em dash (—) everywhere in public README text.
 ## Required content
 
 - what the project does and who it is for;
-- installation and the smallest useful example;
-- configuration and supported commands;
-- tests, CI, limitations, and links to deeper documentation.
+- a first-use path and smallest useful example where the project can be used;
+- confirmed configuration or public commands when they matter;
+- useful tests, limitations, and links to deeper documentation when relevant.
 
 Use only facts confirmed by the repository. Do not invent features or guarantees.
+For the general template, separate the reader's first use (`Get started` or
+`Install`) from developer setup (`Develop locally`). Keep `Requirements`,
+`Testing`, and `Where things live` only when they convey useful facts; do not
+pad them with routine specifications or a directory inventory.
 
 ## License
 
@@ -55,14 +59,33 @@ badge row; never repeat a license link in the footer once it's there.
 
 Read the user's `rules/readme.md`. Resolve each requested template with
 `bash <murpiano-dx>/sync.sh template --kind readme` or `--kind description`,
-then read the returned file. Templates live inside this skill in
-`templates/README.md` and `templates/repository-description.md`. The personal
+then read the returned file. The general, mobile, and desktop README templates
+live inside this skill alongside `templates/repository-description.md`. The personal
 workspace's skill templates take precedence over the distribution's copies.
 Editing those files is enough; no registration or special user phrase is needed.
 An explicitly requested template for the current task takes precedence.
 Use [rules.md](rules.md) for details. Never overwrite user templates during an update.
 Explicit setup migrates old workspace-level `templates/` files into this skill;
 until then, template lookup still honors the old personal paths.
+
+## Choose a README template
+
+- Mobile app (Android, iOS, Flutter, React Native, KMP): use
+  `templates/README-mobile.md`.
+- Downloadable desktop app (Electron, Tauri, native Windows/macOS/Linux): use
+  `templates/README-desktop.md`.
+- Anything else, including a web app, framework, library/package, or
+  descriptive page: use the general `templates/README.md`.
+
+All three templates are bundled. For each, prefer the matching file in the
+personal workspace's `skills/repo-readme/templates/` when present; otherwise
+use this skill's distribution copy. `sync.sh template --kind readme` resolves
+only the general template, so select a platform template by its actual path.
+There is no automatic platform detection. For a platform template, pass
+`--template <path> --project-kind app` to `check-readme`.
+Choose Android/iOS/OS-specific content from `platform:` comments manually; the
+checker validates headings, kind tags, placeholders, and footer, not platform
+tags inside sections.
 
 ## Project kind
 
@@ -98,32 +121,24 @@ The selected template is mandatory, not inspiration. Preserve its fixed section
 names and order, static text, footer, and links. Replace placeholders with facts
 verified in the repository. The existing README never overrides the template.
 Apply conditional instructions in the template, such as using CLI instead of API,
-or dropping a section for the chosen kind. Keep the footer exactly as written —
-whatever links or badge the selected template's own footer actually has; the
-distribution template's footer is three identity/contact links inside `<sub>`,
-separated by ` · `, with no license link (the License badge, top row, already
-covers that — don't duplicate it below). A personal workspace template may
-replace the footer with something else entirely (e.g. an authorship-signature
-badge instead of text links) — preserve whatever that override actually
-contains, don't fall back to the distribution shape. Depart from the contract
-only when the user explicitly requests the exception.
+or dropping a section for the chosen kind. Keep the footer exactly as written.
+The distribution's three templates use `Authored by <Author name>`;
+replace the placeholder with the verified author or organization.
+The License badge belongs in the top row only.
+Depart from the contract only when the user explicitly requests the exception.
 If the selected template differs from the user's stated template, resolve the
 discrepancy before editing; do not silently substitute another template.
 
-The distribution template in this skill ships with placeholder footer links
-(`<Your name or handle>`, `<your-profile-url>`, ...). It never carries a real
-identity — that binding belongs in the user's own `rules/readme.md`-adjacent
-template override (`<workspace>/skills/repo-readme/templates/README.md`), which
-`select_template` already prefers over this one. Do not hardcode a real name,
-profile, or contact link into this skill's own `templates/README.md`; if the
-user wants their identity bound by default, point them at their personal
-workspace override instead of editing the distribution copy.
+The distribution template carries no personal identity. Personal workspace
+templates still take precedence through `select_template`; keep their selected
+footer unchanged, including an authorship image when present.
 
 Before completing a README change or committing, opening a PR, or publishing it,
 run `bash <murpiano-dx>/sync.sh check-readme <project> --project-kind <kind>` and
 fix every failure. Use `--template <path>` when the user explicitly selected
-another template. Also review fixed prose, commands, links, and conditional
-sections manually: the checker validates structure, footer, and remaining
+another template or when the platform rule above selects one. Also review
+fixed prose, commands, links, and conditional sections manually: the checker
+validates structure, footer, and remaining
 placeholders, not factual accuracy. Report the selected template path, the
 chosen project kind, and the validation result. Never claim template compliance
 when validation fails.

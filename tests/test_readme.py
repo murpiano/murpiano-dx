@@ -55,32 +55,58 @@ class ReadmeContract(unittest.TestCase):
         self.assertEqual(CHECKER.check('## CLI\n', template), [])
         self.assertTrue(CHECKER.check('## Configuration\n', template))
 
-    def test_showcase_footer_requires_sub_separators_and_no_footer_license(self):
-        # License is a top-row badge now (see test_bundled_distribution_template
-        # also carries a License badge above the footer) — the distribution
-        # footer itself holds no license link to duplicate it.
-        footer = ('<sub>[<Your name or handle>](<your-profile-url>) · '
-                  '[<Your org, if any>](<your-org-url>) · '
-                  '[<Contact>](<contact-url>)</sub>')
+    def test_bundled_footer_uses_author_placeholder_and_no_license_link(self):
+        footer = '<sub>Authored by <Author name></sub>'
         bundled = (ROOT / 'skills/repo-readme/templates/README.md').read_text()
         self.assertEqual(bundled.strip().splitlines()[-1], footer)
         self.assertIn('[![License: MIT]', bundled)
         template = '## Rough edges\n\n---\n\n' + footer + '\n'
-        filled = template.replace('<Your name or handle>', 'Jane').replace(
-            '<your-profile-url>', 'https://example.com/jane').replace(
-            '<Your org, if any>', 'Acme').replace('<your-org-url>', 'https://example.com').replace(
-            '<Contact>', 'Contact').replace('<contact-url>', 'https://example.com/contact')
+        filled = template.replace('<Author name>', 'Jane Doe')
         self.assertEqual(CHECKER.check(filled, template), [])
-        filled_footer = filled.strip().splitlines()[-1]
-        for wrong in (filled_footer.replace(' · [Contact](https://example.com/contact)', ''),
-                      filled_footer.replace(' · ', ' '),
-                      filled_footer.removeprefix('<sub>').removesuffix('</sub>')):
-            self.assertTrue(CHECKER.check(filled.replace(filled_footer, wrong), template))
+        for wrong in (footer.replace('Authored by ', ''),
+                      footer.removeprefix('<sub>').removesuffix('</sub>')):
+            self.assertTrue(CHECKER.check(filled.replace('<sub>Authored by Jane Doe</sub>',
+                                                       wrong.replace('<Author name>', 'Jane Doe')),
+                                          template))
 
-    def test_bundled_distribution_template_has_no_real_identity(self):
-        bundled = (ROOT / 'skills/repo-readme/templates/README.md').read_text()
-        for leaked in ('Bogdan', 'murpiano', 't.me/murpiano'):
-            self.assertNotIn(leaked, bundled)
+    def test_bundled_distribution_template_has_no_personal_contact_details(self):
+        for name in ('README.md', 'README-mobile.md', 'README-desktop.md'):
+            with self.subTest(template=name):
+                bundled = (ROOT / 'skills/repo-readme/templates' / name).read_text()
+                self.assertEqual(bundled.strip().splitlines()[-1],
+                                 '<sub>Authored by <Author name></sub>')
+                for leaked in ('Bogdan', 'murpiano', 't.me/murpiano'):
+                    self.assertNotIn(leaked, bundled)
+
+    def test_platform_templates_accept_required_app_sections(self):
+        for name in ('README-mobile.md', 'README-desktop.md'):
+            with self.subTest(template=name):
+                template = (ROOT / 'skills/repo-readme/templates' / name).read_text()
+                headings = [heading for heading, comment in CHECKER.section_comments(template)
+                            if '<' not in heading and
+                            (CHECKER.required_kinds(comment) is None or
+                             'app' in CHECKER.required_kinds(comment))]
+                footer = template.strip().splitlines()[-1].replace('<Author name>', 'Jane Doe')
+                readme = '# Example\n\n' + '\n\n'.join(headings)
+                readme += '\n\n---\n\n' + footer + '\n'
+                self.assertEqual(CHECKER.check(readme, template, kind='app'), [])
+
+    def test_general_template_minimum_sections_for_each_project_kind(self):
+        template = (ROOT / 'skills/repo-readme/templates/README.md').read_text()
+        footer = template.strip().splitlines()[-1]
+        sections = {
+            'app': ['What you can do', 'Develop locally', 'Rough edges'],
+            'framework': ['What you can do', 'Get started', 'API',
+                          'Develop locally', 'Rough edges'],
+            'npm-package': ['What you can do', 'Install', 'Usage',
+                            'Develop locally', 'Rough edges'],
+            'personal-brand': ['About'],
+        }
+        for kind, headings in sections.items():
+            with self.subTest(kind=kind):
+                readme = '# Example\n\n' + '\n\n'.join('## ' + h for h in headings)
+                readme += '\n\n---\n\n' + footer.replace('<Author name>', 'Jane Doe') + '\n'
+                self.assertEqual(CHECKER.check(readme, template, kind=kind), [])
 
     def test_kind_tagged_section_is_optional_without_a_kind_and_required_with_it(self):
         template = ('## Install\n<!-- kind: app, npm-package. Drop for personal-brand. -->\n\n'
@@ -114,7 +140,7 @@ class ReadmeContract(unittest.TestCase):
         # badge) must not be flagged as a leftover "<...>" placeholder just
         # because it carries attributes, unlike a bare tag such as <sub>.
         footer = ('<a href="https://github.com/murpiano">'
-                  '<img src="resources/murpiano-signature.png" alt="Authored by murpiano" height="48">'
+                  '<img src="resources/murpiano-signature.gif" alt="Authored by murpiano" height="95">'
                   '</a>')
         template = '## Rough edges\n\n---\n\n' + footer + '\n'
         self.assertEqual(CHECKER.check(template, template), [])
