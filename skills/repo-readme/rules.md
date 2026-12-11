@@ -16,19 +16,17 @@ footer, and links; fill placeholders with verified project facts. Follow explici
 conditional instructions, including kind-based renames and drops. Existing README
 structure does not override the template. Only an explicit user instruction
 permits a departure. Preserve any existing agent entry-point notice as the first
-line. Keep the footer exactly as written in the selected template — the
-distribution template's footer is three identity/contact links inside `<sub>`,
-separated by ` · `; the License badge lives in the top badge row instead, so
-the footer never repeats a license link. A personal workspace override may
-replace the footer with something else entirely (e.g. an authorship badge) —
-preserve that shape, don't fall back to the distribution one.
+line. Keep the footer exactly as written in the selected template. The
+distribution's general template ends with `Authored by <Author name>`;
+replace the placeholder with the verified author or organization. The License
+badge belongs in the top row, not the footer. Preserve any selected personal
+workspace override, including its image footer when present.
 Keep unrelated development traces out of public product documentation.
 
 ## Identity
 
-The distribution template's footer holds placeholders, not a real identity.
-Real name, profile, and contact links belong only in the personal workspace's
-own template override, never in this skill's `templates/README.md`.
+The distribution template carries no real identity. Do not add contact links
+or other identities without evidence.
 
 ## Accuracy
 

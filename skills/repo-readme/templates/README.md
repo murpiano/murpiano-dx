@@ -1,126 +1,146 @@
 <!-- Preserve an existing agent entry-point notice as the first line.
-     Default license: MIT. For projects without a license, create LICENSE from
-     this skill's templates/LICENSE and fill its year and verified copyright holder.
-     Preserve existing licenses unless the user explicitly requests a change.
-     Keep the cover only when a real asset exists. Translate section names together
-     when the project uses another language.
+     Use this general template when neither the mobile nor the downloadable
+     desktop template applies. It covers apps, frameworks, packages/libraries,
+     and descriptive personal or project pages.
 
-     Project kind drives which sections below are kept: app, framework, npm-package,
-     or personal-brand (a descriptive, non-code page). Pick one kind before editing.
-     project-profile.md also allows library, landing page, and internal tool —
-     map those to the closest of the four per SKILL.md's "Project kind" section
-     (library -> npm-package, landing page -> personal-brand, internal tool -> app).
-     A section tagged "kind: a, b" is required for those kinds and optional for the
-     rest — delete it, along with its comment, for a kind it does not list. An
-     untagged section is universal: keep it for every kind. Run
-     `check-readme --kind <kind>` so the checker enforces the right set. -->
-![<Name>](docs/screenshot.jpg)
+     Choose --project-kind app|framework|npm-package|personal-brand before
+     filling it. A heading tagged "kind: ..." is required only for those
+     kinds; "kind: optional" means keep it only when useful. For a section
+     outside the chosen kind, remove the heading and its contents. Follow
+     each rename instruction and remove all template comments and placeholders.
 
-# <Name>
+     Default license: MIT for a public project without an existing license.
+     Create LICENSE from this skill's templates/LICENSE with the verified
+     year and copyright holder. Preserve an existing license.
 
-<What it is, in one sentence.> <What it is built on, in one short sentence.>
+     For an app, use the logo in the title and a screenshot only when real
+     assets exist and show the product well. For other kinds, use a plain
+     # <Name> heading and omit the screenshot. Keep at most two wide images
+     in the header; put additional useful views in a separate section only
+     when they explain something new. Translate headings together if the
+     project documents itself in another language. -->
 
-<!-- Only badges that already show a real status: CI if .github/workflows/ci.yml exists,
-     Release if releases are on, License if a LICENSE file exists. Drop any that don't apply. -->
+<h1><img src="docs/logo.png" width="48" valign="middle"> <Name></h1>
+
+---
+
+<!-- kind: app. Omit when there is no useful product screenshot. -->
+<p>
+  <img src="docs/screenshot-1.png" width="680" alt="<What the screenshot shows>">
+</p>
+
+---
+
+<What it does and who it serves, in one or two sentences.>
+
+<!-- Keep only badges backed by real files or published state:
+     CI for an existing workflow, Release for a public published release,
+     License for a LICENSE file. -->
 [![CI](https://github.com/<owner>/<repo>/actions/workflows/ci.yml/badge.svg)](https://github.com/<owner>/<repo>/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/<owner>/<repo>?color=informational)](https://github.com/<owner>/<repo>/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
 
-<!-- Link only to headings you actually kept below. -->
+<!-- Add a plain-text link to a live app or published download when one
+     exists. Link only to headings kept below. -->
 [<Anchor>](#<anchor>) · [<Anchor>](#<anchor>)
 
-<!-- Optional. Only what a visitor must know before clicking a link above:
-     cold starts, demo credentials, data that resets. 2-3 sentences. -->
-<Warning paragraph.>
-
 ## What you can do
-<!-- personal-brand: rename to "## About" and describe who this is and what they
-     do, in the same 3-6 sentences. Universal otherwise: keep for every kind. -->
+<!-- Universal. For personal-brand, rename to "## About" and describe the
+     person or project. For code projects, use the user's verbs and concrete
+     limits. Keep this brief; setup steps belong in "Get started". -->
 
-<!-- One paragraph, 3-6 sentences. The user's verbs: open, drag, sort, upload, call,
-     connect. Concrete limits from the code (sizes, counts, formats).
-     Backend, CLI, or library: a short real example may follow. -->
-<Paragraph.>
-
-<!--
-```text
-$ curl <real request>
-<real response, trimmed to 5-10 lines>
-```
--->
+<One short paragraph describing real capabilities or purpose.>
 
 ## How it works
-<!-- kind: app, framework. Optional for npm-package (keep only if internals are
-     non-obvious); drop for personal-brand. -->
+<!-- kind: optional. Keep for a non-obvious design decision that helps readers
+     understand the product or its tradeoffs. Omit routine architecture. -->
 
-<!-- 2-6 subsections, different lengths. Each: what was done, why, what it costs.
-     Name files in backticks. Headings are plain nouns, not slogans. -->
+### <Component>
 
-### <Part of the system>
+<What it does, where it lives, and the relevant tradeoff.>
 
-<2-5 sentences.>
+## Get started
+<!-- kind: framework, npm-package. Optional for app when people can use a
+     published or self-hosted instance; omit for a source-only app. For a
+     package/library, rename to "## Install" and show the install command
+     plus the smallest useful example. For a framework, show its first useful
+     workflow. An app links to its live instance or released package and
+     gives only the steps a user needs. Developer setup goes below. -->
 
-### <Another part>
+<Install or access the product and complete one useful action.>
 
-<2-5 sentences.>
+## Requirements
+<!-- kind: optional. Keep only verified constraints that can prevent
+     installation, use, or a key feature. State supported runtime or platform
+     versions when relevant. Omit ordinary PC specifications and developer
+     tools used only to build or test. One sentence is enough for one item. -->
 
-## Run locally
-<!-- kind: app, framework, npm-package. npm-package: rename to "## Install" — show
-     the install command and 1-3 real import/usage snippets instead of a dev-server
-     clone+run. Drop for personal-brand. -->
+<Only real user-facing constraints.>
+
+## API
+<!-- kind: framework, npm-package. Optional for app only if it exposes a real
+     external interface. For a CLI, rename to "## CLI" and show a small help
+     example. For a library/package, rename to "## Usage" and show real code.
+     Internal IPC or private implementation routes do not belong here. Link
+     to detailed reference docs when the interface is too large for README. -->
+
+<Supported public commands, calls, or usage examples.>
+
+## Develop locally
+<!-- kind: app, framework, npm-package. This section is for developers:
+     prerequisites, clone, dependency installation, local run/build, and the
+     output location. Use commands and shell syntax confirmed by this repo.
+     Keep test commands in "Testing" below. -->
+
+Requires <verified development toolchain and version>.
 
 ```bash
 git clone https://github.com/<owner>/<repo>.git
 cd <repo>
-npm install
-
-npm run dev       # <what it does>
-npm test          # <keep only if package.json has this script>
-npm run check     # <keep only if package.json has this script>
-npm run build     # <what it does>
+<install dependencies>
+<run or build>
 ```
 
-<Runtime requirement, e.g. "Needs Node 22.12 or newer.">
+<Where to find the running app or build output.>
 
-<!-- Environment variables, if any: table with Variable, Default, Purpose. -->
+## Configuration
+<!-- kind: optional. Keep only settings or environment variables a developer
+     or operator actually needs to change. Name defaults and effects; never
+     put secret values in README. User-facing app settings may be described
+     here when they need no separate guide. -->
 
-<Only for what exists: where tests live and what they leave untouched; what CI runs and
-when, with the path .github/workflows/ci.yml; deploy in one sentence.>
+| Setting | Default | Purpose |
+|---|---|---|
+| <name> | <default> | <effect> |
+
+## Testing
+<!-- kind: optional. Keep useful runnable test commands or CI checks. State
+     what they verify. Omit this section if it would only say tests do not
+     exist. Do not mix tests into "Develop locally". -->
+
+```bash
+<test command>
+```
 
 ## Where things live
-<!-- kind: app, framework. Optional for npm-package; drop for personal-brand. -->
+<!-- kind: optional. Keep only when the repository structure needs an
+     explanation. Show non-obvious entry points and directories, not a full
+     listing or paths on the user's machine. -->
 
 ```text
-src/
-├── <dir>/        <what is inside, only if not obvious>
-└── <dir>/        <...>
+<dir>/
+├── <entry point>   <purpose>
+└── <feature>       <purpose>
 ```
 
-<1-2 sentences on the rule that organises the tree and where tests live.>
-
-## API
-<!-- kind: framework, npm-package. Optional for app — required only when the app
-     exposes a real external interface (an HTTP API, a CLI). CLI tool: rename to
-     "## CLI" and show the help output. Library or npm-package: rename to
-     "## Usage" and show 1-3 code examples. App with no network API (e.g. a
-     desktop app whose UI talks to its own backend process over IPC, not a real
-     external interface): drop this heading entirely and fold the content into
-     a subsection under "How it works" instead — it's internal architecture,
-     not a public API. Drop for personal-brand. -->
-
-Base URL: `<url>`
-
-| Method | Path | Body | Returns |
-| --- | --- | --- | --- |
-| GET | `<path>` | | <what> |
-
 ## Rough edges
-<!-- kind: app, framework, npm-package. Optional for personal-brand. -->
+<!-- kind: app, framework, npm-package. Optional for personal-brand.
+     State real limitations that affect use or contribution. No apologies,
+     hypothetical problems, or repeated setup instructions. -->
 
-- <Real limitation, stated as a fact.>
-- <Another one.>
+- <Real limitation.>
 
 ---
 
-<!-- License already shown as a badge above — don't repeat it here. -->
-<sub>[<Your name or handle>](<your-profile-url>) · [<Your org, if any>](<your-org-url>) · [<Contact>](<contact-url>)</sub>
+<!-- Replace the name with the verified author or organization. -->
+<sub>Authored by <Author name></sub>
