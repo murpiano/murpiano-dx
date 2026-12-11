@@ -54,8 +54,9 @@ without middle dots; omit unavailable actions and navigation targets.
 
 For mobile and desktop apps, use the h1 line GitHub renders under the logo and
 name; do not insert an additional `---` before the screenshot row. One or two
-desktop screenshots may fill that row (`100%` for one, `49%` each for two), or
-up to four portrait mobile screenshots (`24%` each for four). Additional useful
+desktop screenshots may fill that row (`100%` for one, `50%` each for two), or
+up to four portrait mobile screenshots (`25%` each for four). Keep adjacent
+image tags free of whitespace so the row fills exactly. Additional useful
 screens belong in `## Screenshots`. Verify the rendered row fills the README
 width and the navigation links have visible spacing.
 
