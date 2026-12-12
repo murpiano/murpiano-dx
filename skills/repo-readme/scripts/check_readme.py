@@ -90,6 +90,9 @@ def rename_choices(comment):
 def check(readme, template, kind=None):
     errors = []
     content = without_comments(readme)
+    if re.search(r'</h1\s*>\s*(?:<p(?:\s[^>]*)?>\s*</p>\s*)?---\s*$',
+                 content, flags=re.I | re.M):
+        errors.append('Header separator without screenshots: remove the rule after </h1>')
     actual = headings(content)
     cursor = 0
     for heading, comment in section_comments(template):

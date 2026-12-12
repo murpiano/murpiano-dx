@@ -64,10 +64,11 @@ README navigation on the next line. Separate action links with spaces; separate
 navigation links with `&emsp;` so they stay distinct without middle dots or
 other divider marks. Link navigation only to headings kept in the final README.
 
-For mobile and desktop READMEs with a logo and screenshots, put no Markdown
-rule immediately after the h1: GitHub already draws one line under it. A rule
-after the screenshot row may separate the header from the description. Keep
-one or two desktop screenshots in the header, sized to nearly fill the README
+For mobile and desktop READMEs with a logo, put no Markdown rule immediately
+after the h1: GitHub already draws one line under it. If the header has no
+screenshots, place the description directly after the h1, with no second rule.
+If screenshots are present, a rule after their row may separate them from the
+description. Keep one or two desktop screenshots in the header, sized to nearly fill the README
 width (`width="100%"` for one, `width="49.6%"` each for two). Up to four
 portrait mobile screenshots may share the header row (`width="24.5%"` each
 for four). Insert a transparent 4 × 1 px `docs/screenshot-gap.png` image
