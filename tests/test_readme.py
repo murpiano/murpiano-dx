@@ -32,6 +32,16 @@ class ReadmeContract(unittest.TestCase):
     def test_complete_document(self):
         self.assertEqual(CHECKER.check(self.valid, self.template), [])
 
+    def test_header_rule_requires_screenshot_row(self):
+        template = '<h1>Example</h1>\n\n<Description.>\n'
+        for header in ('<h1>Example</h1>\n\n---\n\nDescription.\n',
+                       '<h1>Example</h1>\n\n<p></p>\n\n---\n\nDescription.\n'):
+            self.assertTrue(any('Header separator without screenshots' in error
+                                for error in CHECKER.check(header, template)))
+        with_screenshot = ('<h1>Example</h1>\n\n<p><img src="screen.png"></p>\n\n'
+                           '---\n\nDescription.\n')
+        self.assertEqual(CHECKER.check(with_screenshot, template), [])
+
     def test_replaced_or_reordered_headings_fail(self):
         for readme in (self.valid.replace('## Rough edges', '## License'),
                        self.valid.replace('## Usage', '## Temp').replace(

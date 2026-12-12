@@ -26,6 +26,8 @@
      Put further screenshots in the optional "## Screenshots" section only
      when they show additional useful screens or modes. Do not add a rule
      between the h1 and screenshots: GitHub already draws a line under h1.
+     With no header screenshots, remove the screenshot <p> and its following
+     rule; put the description directly after </h1>.
 
      A project with a logo (see repo-logo) puts the logo before the name in
      the h1 tag. Put Download and Demo links below the badges only when their

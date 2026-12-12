@@ -53,8 +53,10 @@ them. Separate action links with spaces and navigation links with `&emsp;`,
 without middle dots; omit unavailable actions and navigation targets.
 
 For mobile and desktop apps, use the h1 line GitHub renders under the logo and
-name; do not insert an additional `---` before the screenshot row. One or two
-desktop screenshots may nearly fill that row (`100%` for one, `49.6%` each for
+name. If there are no header screenshots, omit the screenshot `<p>` and its
+following `---`; put the description directly after the h1. If there are
+screenshots, a separator may follow their row. One or two desktop screenshots
+may nearly fill that row (`100%` for one, `49.6%` each for
 two), or up to four portrait mobile screenshots (`24.5%` each for four).
 Copy `templates/screenshot-gap.png` into the project’s `docs/` directory.
 Insert `<img src="docs/screenshot-gap.png" width="4" height="1" alt="">`

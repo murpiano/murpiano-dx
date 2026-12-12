@@ -33,7 +33,9 @@
      GitHub plays both inline. Keep it under a few MB.
 
      Do not add a rule between the h1 and screenshots: GitHub already draws
-     one under h1. Keep the rule after the screenshot row.
+     one under h1. Keep the rule after the screenshot row only when that row
+     exists. With no screenshots, remove the entire screenshot <p> and the
+     following rule; put the description directly after </h1>.
 
      A project with a logo (see repo-logo) puts the logo before the name in
      the h1 tag; resize it to about 256x256 rather than linking the
