@@ -104,11 +104,15 @@
 
      Don't explain *why* there is no store listing — that's internal trivia,
      not something the reader needs. State what to do, not what's missing.
-     If a "Download" link already sits below the badges, point to it
-     instead of repeating the URL here. -->
+     When a release exists, begin this section with a standalone Markdown link
+     labeled Download to the latest release or store listing, without a period.
+     Use the same URL as the header. If no release exists, omit the link and
+     direct users to the developer subsection. -->
 
-### Get the app
-<!-- rename to "### For users" -->
+<!-- Keep only when a release or store listing has an installable app. -->
+[Download](https://github.com/<owner>/<repo>/releases/latest)
+
+### For users
 
 <!-- One or two sentences: minimum OS version, then what to tap and what to
      expect (a "allow install from this source" prompt on first sideload).
@@ -118,13 +122,14 @@
      If several app versions or APK/IPA variants are offered, explain which
      download fits each supported OS version, device architecture, or edition.
      State any online/offline difference; if one file serves both, say so.
-     Use a small table when several choices need comparison, and link only
-     published files. Mark prerelease or unverified builds clearly. -->
+     Use a small table whenever several versions or files need a choice. Link
+     only published files. Mark prerelease or unverified builds clearly. Model the
+     choice table on REUN: platform/version, architecture, network need, and
+     linked file; omit columns that do not change the choice. -->
 
 <One or two sentences.>
 
-### Build from source
-<!-- rename to "### For developers" -->
+### For developers
 
 <!-- Keep clone + build + install as one block — a developer runs it as a
      unit, no need to narrate each line separately. -->

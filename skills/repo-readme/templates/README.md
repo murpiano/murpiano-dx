@@ -63,7 +63,7 @@
 ## What you can do
 <!-- Universal. For personal-brand, rename to "## About" and describe the
      person or project. For code projects, use the user's verbs and concrete
-     limits. Keep this brief; setup steps belong in "Get started". -->
+     limits. Keep this brief; setup steps belong in "Install". -->
 
 <One short paragraph describing real capabilities or purpose.>
 
@@ -75,20 +75,44 @@
 
 <What it does, where it lives, and the relevant tradeoff.>
 
-## Get started
-<!-- kind: framework, npm-package. Optional for app when people can use a
-     published or self-hosted instance; omit for a source-only app. For a
-     package/library, rename to "## Install" and show the install command
-     plus the smallest useful example. For a framework, show its first useful
-     workflow. An app links to its live instance or released package and
-     gives only the steps a user needs. Developer setup goes below.
-     When several installable versions or variants are offered, explain which
-     one to choose and what differs (supported platform/version, architecture,
-     edition, or online/offline requirement). Say when the same file works with
-     and without internet. Use a short table for several choices, link only
-     published downloads, and label unverified builds. -->
+## Install
+<!-- kind: code. Keep for apps, frameworks, and packages; omit for a
+     personal-brand page. When a release offers an installable artifact, begin
+     this section with a standalone Markdown link labeled Download to the latest
+     release, without a period. Use the same URL as the header. For a browser
+     app without an installable release, omit Download and link the live site
+     in For users. A source-only app sends users to For developers. -->
+
+<!-- Keep only when a release offers an installable artifact. -->
+[Download](https://github.com/<owner>/<repo>/releases/latest)
+
+### For users
+<!-- kind: code. Show how to access or install the product and complete one
+     useful action. For packages, show the install command and smallest useful
+     example. For a framework, show its first useful workflow. When several
+     installable versions or files exist, explain which one to choose in a
+     table like REUN's with platform/version, architecture, network need, and
+     linked file; omit columns that do not change the choice. Say when one file
+     works online and offline. Link only published files and mark unverified
+     builds. -->
 
 <Install or access the product and complete one useful action.>
+
+### For developers
+<!-- kind: code. State prerequisites, clone, dependency installation, local
+     run/build, and output location. Use commands confirmed by this repo;
+     keep tests in Testing below. -->
+
+Requires <verified development toolchain and version>.
+
+```bash
+git clone https://github.com/<owner>/<repo>.git
+cd <repo>
+<install dependencies>
+<run or build>
+```
+
+<Where to find the running app or build output.>
 
 ## Requirements
 <!-- kind: optional. Keep only verified constraints that can prevent
@@ -107,23 +131,6 @@
 
 <Supported public commands, calls, or usage examples.>
 
-## Develop locally
-<!-- kind: app, framework, npm-package. This section is for developers:
-     prerequisites, clone, dependency installation, local run/build, and the
-     output location. Use commands and shell syntax confirmed by this repo.
-     Keep test commands in "Testing" below. -->
-
-Requires <verified development toolchain and version>.
-
-```bash
-git clone https://github.com/<owner>/<repo>.git
-cd <repo>
-<install dependencies>
-<run or build>
-```
-
-<Where to find the running app or build output.>
-
 ## Configuration
 <!-- kind: optional. Keep only settings or environment variables a developer
      or operator actually needs to change. Name defaults and effects; never
@@ -137,7 +144,7 @@ cd <repo>
 ## Testing
 <!-- kind: optional. Keep useful runnable test commands or CI checks. State
      what they verify. Omit this section if it would only say tests do not
-     exist. Do not mix tests into "Develop locally". -->
+     exist. Do not mix tests into "For developers". -->
 
 ```bash
 <test command>

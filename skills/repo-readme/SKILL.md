@@ -48,8 +48,11 @@ architecture, edition, or network requirement only when it changes the choice;
 link the matching published downloads. If one file works both online and offline,
 say so instead of presenting two versions. Use a short table when several choices
 would be hard to scan in prose, and identify unverified or unpublished builds.
-For the general template, separate the reader's first use (`Get started` or
-`Install`) from developer setup (`Develop locally`). Keep `Requirements`,
+In all three templates, `## Install` contains `### For users` followed by
+`### For developers`. When an installable release exists, begin `## Install`
+with a standalone `Download` link to the latest release, even if the header
+has the same link. A browser app without an installable release links to its
+live site in `For users`; omit `Download` there. Keep `Requirements`,
 `Testing`, and `Where things live` only when they convey useful facts; do not
 pad them with routine specifications or a directory inventory.
 
@@ -133,9 +136,10 @@ distribution copy. Use that copy only when the user explicitly names it or
 requests neutral authorship instead of the personal template's signature.
 There is no automatic platform detection. For a platform template, pass
 `--template <path> --project-kind app` to `check-readme`.
-For a desktop release, start `## Install` with a standalone `Download` link to
-the latest release or store listing, without trailing punctuation, even when
-the header already links to Download.
+For multiple platform or installer choices, use a short table as in REUN's
+public README: platform/version, architecture, network requirement, and a
+published file link, omitting columns that do not affect the choice. Explain
+which variant to choose and mark unverified builds.
 Keep OS details to meaningful choices, warnings, and update behavior.
 Choose Android/iOS/OS-specific content from `platform:` comments manually; the
 checker validates headings, kind tags, placeholders, and footer, not platform
