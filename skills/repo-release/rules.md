@@ -30,6 +30,32 @@ subject itself (still one short line), not as a second line pulled from the
 body. Release descriptions must be strictly English. Do not include agent
 traces.
 
+## Mandatory public README release gate
+
+A release request includes updating the public README release references; do not
+leave this as a separate task or ask for approval again. A release is not complete
+until the published README points users to the release just published.
+
+1. Audit every release reference: header Download action, installation Download
+   action, release badge image and destination, version text, platform/architecture
+   tables, and direct asset links. Update all current-release references together;
+   retain intentionally older compatibility variants only with explicit labels.
+2. Do not assume `/releases/latest` selects the new release: GitHub excludes
+   prereleases from that route. For a prerelease, or whenever latest resolves to
+   another version, use `/releases/tag/<new-tag>` for both Download actions and
+   the badge destination. Configure the badge to show the intended release
+   (include prereleases or pin its version). Preserve the prerelease warning;
+   never mark a release stable just to fix a link.
+3. Prepare the README changes with the release. Publish them to the default
+   branch before declaring completion. If a version is assigned automatically,
+   update the references as part of the release workflow and wait for that update.
+4. After publication, inspect the actual GitHub-rendered README and follow both
+   Download actions and the release badge. Confirm their final destinations and
+   displayed version match the intended tag. Verify every installer link against
+   the published asset list and confirm the files can be downloaded.
+5. Report completion only after these checks pass. Local Markdown edits, a green
+   build, or updating only the installer table do not satisfy this gate.
+
 ## Automation
 
 Automatic releases require green `CI`, the `RELEASE_TOKEN` secret, and
