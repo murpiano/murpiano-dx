@@ -60,6 +60,15 @@ release notes, or the installation variant table. Specific artifact filenames
 and versioned URLs in that table are allowed; they are not the generic download
 action. Put the installation action on its own line without trailing punctuation.
 
+For code projects, all three README templates use `## Install` with
+`### For users` followed by `### For developers`. When an installable release
+exists, put a standalone `Download` link to the latest release first in
+`## Install`, even when the header has the same link. A browser app without an
+installable release links to its live site under `For users`; omit `Download`.
+For several platform, OS version, architecture, or network variants, give a
+short choice table like REUN's public README, linking each published file and
+marking preliminary or unverified builds.
+
 The GitHub description states user value or primary workflow, in the template's
 own words (`templates/repository-description.md`) — never a stack/library listing;
 that belongs in topics, not restated in prose. GitHub always displays topics

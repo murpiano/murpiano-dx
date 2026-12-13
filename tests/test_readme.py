@@ -42,9 +42,9 @@ class ReadmeContract(unittest.TestCase):
                            '---\n\nDescription.\n')
         self.assertEqual(CHECKER.check(with_screenshot, template), [])
 
-    def test_desktop_install_links_directly_to_header_download(self):
+    def test_install_links_directly_to_header_download(self):
         template = ('[Download](https://example.com/releases/latest)\n\n'
-                    '## Install\n<!-- When a release exists, begin this section with a standalone Markdown link. -->\n')
+                    '## Install\n<!-- Use the same URL as the header. -->\n')
         valid = ('[Download](https://example.com/releases/latest)\n\n'
                  '## Install\n\n[Download](https://example.com/releases/latest)\n')
         self.assertEqual(CHECKER.check(valid, template), [])
@@ -145,20 +145,36 @@ class ReadmeContract(unittest.TestCase):
                 readme += '\n\n---\n\n' + footer + '\n'
                 self.assertEqual(CHECKER.check(readme, template, kind='app'), [])
 
+    def test_all_templates_share_install_structure(self):
+        for name in ('README.md', 'README-mobile.md', 'README-desktop.md'):
+            with self.subTest(template=name):
+                template = (ROOT / 'skills/repo-readme/templates' / name).read_text()
+                install = template.split('## Install\n', 1)[1].split('\n## ', 1)[0]
+                self.assertLess(install.index('[Download]('), install.index('### For users'))
+                self.assertLess(install.index('### For users'), install.index('### For developers'))
+                self.assertIn('Use the same URL as the header.', install)
+                header = '[Download](https://example.com/releases/latest)\n\n'
+                section = '## Install\n\n### For users\n\n### For developers\n'
+                errors = CHECKER.check(header + section, template, kind='app')
+                self.assertIn('Install must begin with a standalone Download link to the header URL',
+                              errors)
+
     def test_general_template_minimum_sections_for_each_project_kind(self):
         template = (ROOT / 'skills/repo-readme/templates/README.md').read_text()
         footer = template.strip().splitlines()[-1]
         sections = {
-            'app': ['What you can do', 'Develop locally', 'Rough edges'],
-            'framework': ['What you can do', 'Get started', 'API',
-                          'Develop locally', 'Rough edges'],
-            'npm-package': ['What you can do', 'Install', 'Usage',
-                            'Develop locally', 'Rough edges'],
+            'app': ['What you can do', 'Install', 'For users', 'For developers', 'Rough edges'],
+            'framework': ['What you can do', 'Install', 'For users', 'For developers', 'API',
+                          'Rough edges'],
+            'npm-package': ['What you can do', 'Install', 'For users', 'For developers', 'Usage',
+                            'Rough edges'],
             'personal-brand': ['About'],
         }
         for kind, headings in sections.items():
             with self.subTest(kind=kind):
-                readme = '# Example\n\n' + '\n\n'.join('## ' + h for h in headings)
+                readme = '# Example\n\n' + '\n\n'.join(
+                    ('### ' if h in ('For users', 'For developers') else '## ') + h
+                    for h in headings)
                 readme += '\n\n---\n\n' + footer.replace('<Author name>', 'Jane Doe') + '\n'
                 self.assertEqual(CHECKER.check(readme, template, kind=kind), [])
 

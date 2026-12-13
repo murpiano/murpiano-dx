@@ -112,22 +112,31 @@
 <2-4 sentences.>
 
 ## Install
-<!-- For people who want to run the app. Explain how to download, install,
-     update, and remove it; keep developer commands in "Build from source".
-     For multiple shipped OSes, use one ### heading per OS. For a single OS,
-     write the instructions directly here without a redundant OS heading.
+<!-- When a release exists, begin this section with a standalone Markdown link
+     labeled Download to the latest release or store listing, without a period.
+     Use the same URL as the header. If no release exists, omit the link and
+     direct users to the developer subsection. -->
 
-     When a release exists, begin this section with a standalone Markdown link
-     labeled Download to the latest release or store listing, with no trailing
-     period. Do not say "use Download above" or make readers search the header.
+<!-- Keep only when a release or store listing has an installable app. -->
+[Download](https://github.com/<owner>/<repo>/releases/latest)
+
+### For users
+<!-- Explain how to download, install, update, and remove the app. Keep
+     developer commands in the subsection below. For multiple shipped OSes,
+     use a compact table; for one OS, write directly without a redundant OS
+     heading.
 
      Keep each OS paragraph short. Include only choices or warnings that affect
      installation and how updates arrive. Do not explain routine installer steps.
+
      If several versions or installer files are offered, explain which one to
      choose for each supported OS version and architecture. State whether online
      and offline installation use different files; if the same file works for
-     both, say so. Use a compact table when it makes several choices clearer.
-     Link published files and label prerelease or unverified builds honestly.
+     both, say so. When several versions or files exist, use a compact table
+     like REUN's with platform/version,
+     architecture, network need, and linked file; omit columns that do not
+     change the choice. Link published files and label prerelease or unverified
+     builds honestly.
 
      If the build is unsigned, say so here — Windows shows a SmartScreen
      warning ("More info" → "Run anyway"), macOS refuses to open the app
@@ -135,12 +144,12 @@
      where people give up on a downloaded app, because nobody told them it
      was expected. Delete the line once the build is signed.
 
-     No release yet: point to "Build from source" below. -->
+     No release yet: point to "For developers" below. -->
 
 <Installation and update instructions for each shipped OS.>
 
-### Uninstall
-<!-- kind: optional — drop for a portable app that is simply deleted.
+<!-- For an installed app, add removal instructions here. Drop for a portable
+     app that is simply deleted.
      Two short things: how to remove it (the OS uninstaller entry, or
      dragging the app out of Applications), and what stays behind, with
      exact paths. Someone uninstalling is often doing it to fix something,
@@ -148,7 +157,7 @@
 
 <One or two sentences, with exact paths.>
 
-## Build from source
+### For developers
 
 <!-- Keep clone + dependencies + build as one block — a developer runs it as
      a unit. Separate commands by host OS when they differ. Name what must be
