@@ -26,6 +26,8 @@ alternative for a project with a real need for parallel release trains
 1. Run the project sync check and inspect its local instructions.
 2. Create a task branch from the current default branch. Use a short lowercase
    prefix such as `feat/`, `fix/`, `docs/`, `ci/`, or `refactor/`.
+   With Kysaro 0.5+, check the proposed name first using
+   `npx --no-install kysaro branch <name>`; project branch policy takes precedence.
 3. Make the smallest coherent change and run the project checks.
 4. Create a Conventional Commit. [Kysaro](https://github.com/murpiano/kysaro) validates the exact project format.
 5. Push the branch and open a PR with a useful title and body when requested.
@@ -37,6 +39,12 @@ alternative for a project with a real need for parallel release trains
    an agent-trace mention — fix the text and re-check before submitting, do
    not submit first and clean up after.
 6. Wait for required checks. Merge only when checks pass and the user authorizes it.
+   With Kysaro 0.5+, validate the exact final message file with
+   `npx --no-install kysaro merge <file> --method squash` (or `--method merge`
+   for a merge commit), then submit those same subject/body fields. A PR check
+   does not validate later manual edits to the final message. See
+   [Kysaro workflow checks](../repo-init/kysaro.md#kysaro-05-workflow-checks)
+   for templates, JSON output and opt-in CI policy.
 7. After a merge (or whenever a task branch's work is otherwise finished),
    ask the user whether to delete that specific branch — locally and on the
    remote. State which branch you mean; don't assume the answer carries to

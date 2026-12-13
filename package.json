@@ -58,6 +58,6 @@
     "package:check": "npm pack --dry-run"
   },
   "devDependencies": {
-    "kysaro": "^0.3.0"
+    "kysaro": "^0.5.0"
   }
 }
