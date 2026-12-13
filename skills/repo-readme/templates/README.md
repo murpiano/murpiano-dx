@@ -54,6 +54,10 @@
      install. Link to the actual download page. Keep Demo only when a working
      public instance can be tried. Omit either link when unavailable. Separate
      links with &emsp;, as in navigation; do not use dots. -->
+<!-- Localize action labels: English Download / Demo; Russian Скачать / Демонстрация.
+     In Russian descriptions use Демонстрация, never Demo or Демо.
+     Russian action row:
+     [Скачать](https://github.com/<owner>/<repo>/releases/latest)&emsp;[Демонстрация](<demo-url>) -->
 [Download](https://github.com/<owner>/<repo>/releases/latest)&emsp;[Demo](<demo-url>)
 
 <!-- Navigation follows the action links. Link only to headings kept below;
