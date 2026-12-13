@@ -31,7 +31,17 @@
 
 ---
 
-<What it does and who it serves, in one or two sentences.>
+<!-- Describe the user's problem, purpose, and result in plain language.
+     For apps, name supported devices or user-facing platforms immediately
+     (e.g. Windows PCs, Android phones, or a browser), using verified facts.
+     Detailed OS versions and architectures belong in Install or Requirements.
+     No implementation details here: languages, frameworks, libraries, rendering
+     engines, UI toolkits, or architecture belong in the relevant sections below.
+     Download actions must be exactly Download (English) or Скачать (Russian),
+     with no version beside the action and no filename, OS, architecture, or
+     installer wording in its label. Versions belong in badges, release notes,
+     or installation tables; versioned artifact URLs remain valid. -->
+<What it does, who it serves, and (for apps) which devices or platforms it supports, in one or two sentences.>
 
 <!-- Keep only badges backed by real files or published state:
      CI for an existing workflow, Release for a public published release,
@@ -43,8 +53,8 @@
 <!-- Keep Download only when a release or store listing offers something to
      install. Link to the actual download page. Keep Demo only when a working
      public instance can be tried. Omit either link when unavailable. Separate
-     links with spaces, not dots. -->
-[Download](https://github.com/<owner>/<repo>/releases/latest) [Demo](<demo-url>)
+     links with &emsp;, as in navigation; do not use dots. -->
+[Download](https://github.com/<owner>/<repo>/releases/latest)&emsp;[Demo](<demo-url>)
 
 <!-- Navigation follows the action links. Link only to headings kept below;
      separate links with em spaces, not dots. -->

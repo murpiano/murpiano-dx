@@ -42,6 +42,21 @@ class ReadmeContract(unittest.TestCase):
                            '---\n\nDescription.\n')
         self.assertEqual(CHECKER.check(with_screenshot, template), [])
 
+    def test_desktop_install_links_directly_to_header_download(self):
+        template = ('[Download](https://example.com/releases/latest)\n\n'
+                    '## Install\n<!-- When a release exists, begin this section with a standalone Markdown link. -->\n')
+        valid = ('[Download](https://example.com/releases/latest)\n\n'
+                 '## Install\n\n[Download](https://example.com/releases/latest)\n')
+        self.assertEqual(CHECKER.check(valid, template), [])
+        for body in ('Use Download above.\n',
+                     '[Download](https://example.com/releases/v1)\n',
+                     '[Download](https://example.com/releases/latest).\n',
+                     '[Download the latest release](https://example.com/releases/latest)\n'):
+            self.assertIn('Install must begin with a standalone Download link to the header URL',
+                          CHECKER.check(valid.replace(
+                              '## Install\n\n[Download](https://example.com/releases/latest)',
+                              '## Install\n\n' + body.strip()), template))
+
     def test_replaced_or_reordered_headings_fail(self):
         for readme in (self.valid.replace('## Rough edges', '## License'),
                        self.valid.replace('## Usage', '## Temp').replace(
@@ -98,7 +113,7 @@ class ReadmeContract(unittest.TestCase):
                 self.assertIn('Keep Demo only', header)
                 self.assertLess(header.index('[![License: MIT]'),
                                 header.index('[Download]'))
-                self.assertIn(') [Demo](', header)
+                self.assertIn(')&emsp;[Demo](', header)
                 self.assertLess(header.index('[Demo]'),
                                 header.index('<!-- Navigation follows'))
                 self.assertNotIn(' · ', header)

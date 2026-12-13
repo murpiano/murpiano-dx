@@ -41,7 +41,17 @@
 
 ---
 
-<What it does, in one sentence.> <Built on what platform and language.>
+<!-- Describe the user's problem, purpose, and result in plain language.
+     For apps, name supported devices or user-facing platforms immediately
+     (e.g. Windows PCs, Android phones, or a browser), using verified facts.
+     Detailed OS versions and architectures belong in Install or Requirements.
+     No implementation details here: languages, frameworks, libraries, rendering
+     engines, UI toolkits, or architecture belong in the relevant sections below.
+     Download actions must be exactly Download (English) or Скачать (Russian),
+     with no version beside the action and no filename, OS, architecture, or
+     installer wording in its label. Versions belong in badges, release notes,
+     or installation tables; versioned artifact URLs remain valid. -->
+<What it does, who it serves, and (for apps) which devices or platforms it supports, in one or two sentences.>
 
 <!-- CI: keep only if .github/workflows/ci.yml exists.
      Release: keep only if GitHub releases are set up.
@@ -52,8 +62,8 @@
 
 <!-- Keep Download only when a release or store listing offers an installable
      app; link to its download page. Keep Demo only for a working public
-     instance people can try. Omit unavailable links. Separate with spaces. -->
-[Download](https://github.com/<owner>/<repo>/releases/latest) [Demo](<demo-url>)
+     instance people can try. Omit unavailable links. Separate with &emsp;. -->
+[Download](https://github.com/<owner>/<repo>/releases/latest)&emsp;[Demo](<demo-url>)
 
 <!-- Navigation follows the action links. Link only to headings kept below;
      separate links with em spaces, not dots. -->

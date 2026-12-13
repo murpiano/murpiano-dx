@@ -1484,6 +1484,16 @@ fi
         self.assertNotEqual(overridden.returncode, 0)
         self.assertIn('Custom', overridden.stderr)
 
+        platform = self.base / 'other' / 'README-desktop.md'
+        platform.parent.mkdir()
+        platform.write_text('## Other desktop\n')
+        blocked = self.run_cmd(args + ['--template', str(platform)], check=False)
+        self.assertNotEqual(blocked.returncode, 0)
+        self.assertIn('Personal platform template exists', blocked.stderr)
+        allowed = self.run_cmd(args + ['--template', str(platform),
+                                       '--allow-template-override'], check=False)
+        self.assertIn('Other desktop', allowed.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()

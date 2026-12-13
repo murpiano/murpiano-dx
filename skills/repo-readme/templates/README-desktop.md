@@ -50,7 +50,17 @@
 
 ---
 
-<What it does, in one sentence.> <What it is built on, in one short sentence.>
+<!-- Describe the user's problem, purpose, and result in plain language.
+     For apps, name supported devices or user-facing platforms immediately
+     (e.g. Windows PCs, Android phones, or a browser), using verified facts.
+     Detailed OS versions and architectures belong in Install or Requirements.
+     No implementation details here: languages, frameworks, libraries, rendering
+     engines, UI toolkits, or architecture belong in the relevant sections below.
+     Download actions must be exactly Download (English) or Скачать (Russian),
+     with no version beside the action and no filename, OS, architecture, or
+     installer wording in its label. Versions belong in badges, release notes,
+     or installation tables; versioned artifact URLs remain valid. -->
+<What it does, who it serves, and (for apps) which devices or platforms it supports, in one or two sentences.>
 
 <!-- CI: keep only if .github/workflows/ci.yml exists.
      Release: keep only if GitHub releases are set up.
@@ -61,8 +71,8 @@
 
 <!-- Keep Download only when a release or store listing offers an installable
      app; link to its download page. Keep Demo only for a working public
-     instance people can try. Omit unavailable links. Separate with spaces. -->
-[Download](https://github.com/<owner>/<repo>/releases/latest) [Demo](<demo-url>)
+     instance people can try. Omit unavailable links. Separate with &emsp;. -->
+[Download](https://github.com/<owner>/<repo>/releases/latest)&emsp;[Demo](<demo-url>)
 
 <!-- Navigation follows the action links. Link only to headings kept below;
      separate links with em spaces, not dots. -->
@@ -107,11 +117,12 @@
      For multiple shipped OSes, use one ### heading per OS. For a single OS,
      write the instructions directly here without a redundant OS heading.
 
-     State what to do, not what is missing. If a "Download" link already sits
-     in the header, point to it instead of repeating the URL here.
+     When a release exists, begin this section with a standalone Markdown link
+     labeled Download to the latest release or store listing, with no trailing
+     period. Do not say "use Download above" or make readers search the header.
 
-     Say what to download, what the installer does (shortcut, autostart,
-     install location), and how updates arrive for each shipped OS.
+     Keep each OS paragraph short. Include only choices or warnings that affect
+     installation and how updates arrive. Do not explain routine installer steps.
      If several versions or installer files are offered, explain which one to
      choose for each supported OS version and architecture. State whether online
      and offline installation use different files; if the same file works for

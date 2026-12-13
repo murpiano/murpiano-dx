@@ -1,3 +1,8 @@
+---
+name: frontend-authorship
+description: Add or update the interactive Authored by murpiano signature in a project UI.
+---
+
 # frontend-authorship
 
 ## When to read

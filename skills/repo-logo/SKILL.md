@@ -1,3 +1,8 @@
+---
+name: repo-logo
+description: Create or integrate the project logo and icon assets.
+---
+
 # repo-logo
 
 ## When to read
