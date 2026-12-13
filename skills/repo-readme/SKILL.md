@@ -16,6 +16,26 @@ Use **en dash (–)** instead of em dash (—) everywhere in public README text.
 
 ## Required content
 
+The opening README description explains the user's problem, the product's
+purpose, and the result in one or two plain sentences. For apps, also state the
+supported devices or user-facing platforms so readers immediately know whether
+it fits them (for example, Windows PCs, Android phones, or a web browser).
+Use only verified support; put detailed OS versions and architectures in Install
+or Requirements. Platform compatibility is useful introductory information.
+Do not put implementation
+details there: programming languages, frameworks, libraries, rendering engines,
+UI toolkits, or internal architecture. Keep relevant technical details in
+How it works, Requirements, or Build from source. Describe a developer tool's
+purpose when relevant without turning its introduction into a stack inventory.
+
+Every download action in the header or installation section must be labeled
+exactly `Download` in English or `Скачать` in a Russian README. Do not append a
+version, filename, OS, architecture, "installer", or "установщик" to that label
+or place a version immediately beside it. Keep versions in release badges,
+release notes, or the installation variant table. Specific artifact filenames
+and versioned URLs in that table are allowed; they are not the generic download
+action. Put the installation action on its own line without trailing punctuation.
+
 - what the project does and who it is for;
 - a first-use path and smallest useful example where the project can be used;
 - confirmed configuration or public commands when they matter;
@@ -66,9 +86,9 @@ badge row; never repeat a license link in the footer once it's there.
 Below the badges, show a plain `Download` link only when a release or store
 listing offers an installable artifact. Show a `Demo` link beside it only when
 a working public instance can be tried; either link may appear alone. Put the
-README navigation on the next line. Separate action links with spaces; separate
-navigation links with `&emsp;` so they stay distinct without middle dots or
-other divider marks. Link navigation only to headings kept in the final README.
+README navigation on the next line. Separate both action links and navigation
+links with `&emsp;` so they have the same spacing, without middle dots or other
+divider marks. Link navigation only to headings kept in the final README.
 
 For mobile and desktop READMEs with a logo, put no Markdown rule immediately
 after the h1: GitHub already draws one line under it. If the header has no
@@ -108,8 +128,15 @@ All three templates are bundled. For each, prefer the matching file in the
 personal workspace's `skills/repo-readme/templates/` when present; otherwise
 use this skill's distribution copy. `sync.sh template --kind readme` resolves
 only the general template, so select a platform template by its actual path.
+"Public README" describes repository visibility; it does not select the
+distribution copy. Use that copy only when the user explicitly names it or
+requests neutral authorship instead of the personal template's signature.
 There is no automatic platform detection. For a platform template, pass
 `--template <path> --project-kind app` to `check-readme`.
+For a desktop release, start `## Install` with a standalone `Download` link to
+the latest release or store listing, without trailing punctuation, even when
+the header already links to Download.
+Keep OS details to meaningful choices, warnings, and update behavior.
 Choose Android/iOS/OS-specific content from `platform:` comments manually; the
 checker validates headings, kind tags, placeholders, and footer, not platform
 tags inside sections.
@@ -160,6 +187,11 @@ The distribution template carries no personal identity. Personal workspace
 templates still take precedence through `select_template`; keep their selected
 footer unchanged, including an authorship image when present.
 
+For remote badge images, verify actual loading in the target viewer when
+available. A valid URL or HTTP 200 response alone does not prove that the
+preview can display it. If the viewer fails, identify its network error before
+changing badge URLs; never freeze a live status in a local image.
+
 Before completing a README change or committing, opening a PR, or publishing it,
 run `bash <murpiano-dx>/sync.sh check-readme <project> --project-kind <kind>` and
 fix every failure. Use `--template <path>` when the user explicitly selected
@@ -169,3 +201,7 @@ validates structure, footer, and remaining
 placeholders, not factual accuracy. Report the selected template path, the
 chosen project kind, and the validation result. Never claim template compliance
 when validation fails.
+
+Manually check the opening description for implementation details and every
+generic download action for the exact localized label, with no adjacent version.
+The structural checker alone does not establish compliance with these rules.

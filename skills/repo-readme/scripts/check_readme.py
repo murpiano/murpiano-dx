@@ -90,6 +90,17 @@ def rename_choices(comment):
 def check(readme, template, kind=None):
     errors = []
     content = without_comments(readme)
+    if 'begin this section with a standalone Markdown link' in template:
+        header = re.split(r'^## ', content, maxsplit=1, flags=re.M)[0]
+        download = re.search(r'\[Download\]\((https?://[^)\s]+)\)', header)
+        if download:
+            install = re.search(r'^## Install\s*\n(.*?)(?=^## |\Z)',
+                                content, flags=re.M | re.S)
+            first_link = (re.fullmatch(r'\[Download\]\(([^)\s]+)\)',
+                                         install.group(1).lstrip().splitlines()[0].strip())
+                          if install else None)
+            if not first_link or first_link.group(1) != download.group(1):
+                errors.append('Install must begin with a standalone Download link to the header URL')
     if re.search(r'</h1\s*>\s*(?:<p(?:\s[^>]*)?>\s*</p>\s*)?---\s*$',
                  content, flags=re.I | re.M):
         errors.append('Header separator without screenshots: remove the rule after </h1>')
