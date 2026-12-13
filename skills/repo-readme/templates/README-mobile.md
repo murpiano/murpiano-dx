@@ -63,6 +63,10 @@
 <!-- Keep Download only when a release or store listing offers an installable
      app; link to its download page. Keep Demo only for a working public
      instance people can try. Omit unavailable links. Separate with &emsp;. -->
+<!-- Localize action labels: English Download / Demo; Russian Скачать / Демонстрация.
+     In Russian descriptions use Демонстрация, never Demo or Демо.
+     Russian action row:
+     [Скачать](https://github.com/<owner>/<repo>/releases/latest)&emsp;[Демонстрация](<demo-url>) -->
 [Download](https://github.com/<owner>/<repo>/releases/latest)&emsp;[Demo](<demo-url>)
 
 <!-- Navigation follows the action links. Link only to headings kept below;

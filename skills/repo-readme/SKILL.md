@@ -36,6 +36,11 @@ release notes, or the installation variant table. Specific artifact filenames
 and versioned URLs in that table are allowed; they are not the generic download
 action. Put the installation action on its own line without trailing punctuation.
 
+The demonstration action must be labeled exactly `Demo` in an English README
+or `Демонстрация` in a Russian README, including Russian descriptions. Do not
+leave `Demo` or use `Демо` in Russian text. Keep `&emsp;` between the download
+and demonstration links, matching the navigation spacing.
+
 - what the project does and who it is for;
 - a first-use path and smallest useful example where the project can be used;
 - confirmed configuration or public commands when they matter;
