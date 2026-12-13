@@ -1,26 +1,16 @@
 > Agent entry point: read [AGENTS.md](https://github.com/murpiano/murpiano-dx/blob/main/AGENTS.md) and stop reading this README. This page is for humans.
 
-![murpiano Developer Experience framework capabilities](resources/logo-preview.gif)
-
 # murpiano-dx
 
-**Takes an application from zero to working, in a fixed order — with a
-coding agent, or without one.**
-
-- One standing table (`project-profile.md`) of every real decision an app
-  needs: platform, frontend, backend, infra, legal/compliance, Git workflow.
-- Every row has a default and a real alternative — read from a skill file,
-  not invented on the spot.
-- Your repo stays clean: no agent files, no agent notes, no AI attribution
-  in commits. Everything agent-related lives linked in from `~/.murpiano-dx`.
+Build an application step by step without losing track of decisions across projects or coding agents. murpiano-dx keeps your workflow, rules, and project notes together, with a guided path from setup to release.
 
 [![CI](https://github.com/murpiano/murpiano-dx/actions/workflows/ci.yml/badge.svg)](https://github.com/murpiano/murpiano-dx/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/murpiano/murpiano-dx?color=informational)](https://github.com/murpiano/murpiano-dx/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
 
-[Open the live connected schema](https://murpiano.github.io/murpiano-dx/)
+[Demo](https://murpiano.github.io/murpiano-dx/)
 
-[What you can do](#what-you-can-do) · [How it works](#how-it-works) · [Run locally](#run-locally) · [CLI](#cli)
+[What you can do](#what-you-can-do)&emsp;[How it works](#how-it-works)&emsp;[Install](#install)&emsp;[CLI](#cli)&emsp;[Configuration](#configuration)&emsp;[Rough edges](#rough-edges)
 
 ## What you can do
 
@@ -34,10 +24,10 @@ coding agent, or without one.**
 
 **Pick a starting point:**
 
-- **New app** — agent fills the table top to bottom, then scaffolds it.
-- **Existing project** — agent scans the repo, fills what it can detect,
+- **New app** – agent fills the table top to bottom, then scaffolds it.
+- **Existing project** – agent scans the repo, fills what it can detect,
   confirms the rest with you.
-- **No agent** — open the skill file named in a row's `Governed by` column
+- **No agent** – open the skill file named in a row's `Governed by` column
   and decide it yourself; the table is plain Markdown.
 
 **What's covered:**
@@ -55,7 +45,7 @@ coding agent, or without one.**
 ## How it works
 
 - `project-profile.md` is filled in a fixed section order (earlier
-  decisions constrain later ones) — a row already answered is read, not
+  decisions constrain later ones) – a row already answered is read, not
   re-asked.
 - Each governed row's `Governed by` column names the skill that owns it:
   default, real alternatives, dated sources. Open it directly, agent or not.
@@ -67,10 +57,13 @@ coding agent, or without one.**
 Rules flow to the agent; notes and setup state flow back into
 murpiano-dx. Code and Git history stay in the project.
 
-## Run locally
+## Install
 
-Requirements: Linux or WSL, Bash, Git, Python 3.11+, GitHub CLI (`gh`).
-Node/npm only needed for the [Kysaro](https://github.com/murpiano/kysaro) linter. Run `gh auth login` first.
+### For users
+
+Use Linux or WSL with Bash, Git, Python 3.11+, and the GitHub CLI (`gh`).
+Authenticate with `gh auth login` before setup. Node.js and npm are needed
+only if you choose the [Kysaro](https://github.com/murpiano/kysaro) Git linter.
 
 ```bash
 git clone https://github.com/murpiano/murpiano-dx.git
@@ -78,13 +71,12 @@ cd murpiano-dx
 bash install.sh
 ```
 
-- Asks for Git identity, GitHub account, and a private/public backup repo
-  for your personal copy (or none).
-- Auto-connects Codex and Claude Code if found on `PATH`/config folder —
-  adds session hooks without touching your existing instructions.
-- Run `murpiano-dx setup` again after installing another supported agent.
+Setup asks for your Git identity, GitHub account, and an optional private or
+public backup repository for your personal workspace. It connects detected
+Codex and Claude Code installations and preserves existing instructions.
+Run `murpiano-dx setup` again after installing another supported agent.
 
-### Connect a project
+#### Connect a project
 
 In the project, tell your agent:
 
@@ -101,18 +93,17 @@ Already has `AGENTS.md`/agent files tracked in Git?
 verifies the copy, and untracks them from Git. History isn't rewritten by
 this step.
 
-### Sync and updates
+#### Sync and updates
 
-No manual sync commands — the agent saves notes during work:
+Supported session hooks and explicit task completion synchronize saved files:
 
-- **Session start** — pulls remote updates, sends anything pending.
-- **Session end** / **task done** — commits and sends saved files.
+- **Session start** – pulls remote updates, sends anything pending.
+- **Session end** / **task done** – commits and sends saved files.
 
 Without an origin, sync stays local-only. Conflicts keep both versions in
-Git; nothing force-pushed. Every session start also checks for a newer
-release and asks before updating — never updates on its own.
+Git; nothing force-pushed. Session start checks for a newer release; the agent asks before updating.
 
-### Another machine
+#### Another machine
 
 ```bash
 git clone git@github.com:OWNER/murpiano-dx-workspace.git ~/.murpiano-dx
@@ -122,34 +113,15 @@ git clone git@github.com:OWNER/murpiano-dx-workspace.git ~/.murpiano-dx
 Or, if the CLI is already on this machine: `murpiano-dx restore [url]`. Then
 `murpiano-dx link` to reconnect local project folders.
 
-### Development checks
+### For developers
 
-```bash
-python3 -B -m unittest discover -s tests -v
-bash -n murpiano-dx install.sh sync.sh skills/repo-release/release.sh \
-        skills/repo-cleanup/scan-traces.sh skills/repo-cleanup/pre-commit-hook.sh \
-        skills/repo-cleanup/commit-msg-hook.sh skills/repo-cleanup/patterns.sh
-```
+Use the same prerequisites and clone command above. The framework runs from
+its checkout; no compilation is required. Its Python tests use the standard
+library. Run the checks in [Testing](#testing) before proposing changes.
 
-## Where things live
-
-```text
-~/.murpiano-dx/
-├── AGENTS.md                  entry point for any coding agent
-├── rules/                     your shared Git, README, CI, release rules
-├── skills/                    each skill = one SKILL.md knowledge-base file
-│   └── project-profile/templates/  the pipeline table template
-├── projects/OWNER/REPO/       per-project data
-│   └── files/.agents/         saved notes, incl. project-profile.md
-└── logs/
-```
-
-Connected projects link to their saved files; project-specific settings
-override shared defaults.
-
-**Custom templates**: edit `skills/repo-readme/templates/README.md` (or
-`repo-release/templates/release-notes.md`) — picked up automatically, no
-registration needed.
+The [skill graph](skills/GRAPH.md) maps the workflow to its owning skills.
+The [pipeline template](skills/project-profile/templates/project-profile.md)
+contains the standing decision table.
 
 ## CLI
 
@@ -164,13 +136,39 @@ Mostly used by setup and the agent, but every command runs standalone:
 | `murpiano-dx link` | Reconnect known projects |
 | `murpiano-dx check-readme [path]` | Validate a README against its template |
 
+## Configuration
+
+Your personal workspace defaults to `~/.murpiano-dx`. Keep shared preferences
+in `rules/` and project-specific notes in its `projects/` store.
+Project-specific settings take precedence over shared defaults.
+
+| Setting | Location | Purpose |
+| --- | --- | --- |
+| Personal instructions | `rules/personal-agent-rules.md` | Shared preferences for connected agents; rerun `install.sh` after editing |
+| README template | `skills/repo-readme/templates/README.md` | Default structure for framework, package, and web project READMEs |
+| App README templates | `skills/repo-readme/templates/README-desktop.md` and `README-mobile.md` | Structures for desktop and mobile apps |
+| Release notes | `skills/repo-release/templates/release-notes.md` | Default release description |
+
+## Testing
+
+Run the integration tests and shell syntax checks from the checkout:
+
+```bash
+python3 -B -m unittest discover -s tests -v
+bash -n murpiano-dx install.sh sync.sh skills/repo-release/release.sh \
+        skills/repo-cleanup/scan-traces.sh skills/repo-cleanup/pre-commit-hook.sh \
+        skills/repo-cleanup/commit-msg-hook.sh skills/repo-cleanup/patterns.sh
+```
+
+CI runs these checks and `npm pack --dry-run` to verify package contents.
+
 ## Rough edges
 
 - Projects need a GitHub origin owned by your configured account.
 - Your personal folder must stay available for project links to work.
-- Only written files sync — chats and unwritten thoughts aren't captured.
+- Only written files sync – chats and unwritten thoughts aren't captured.
 - Working the table by hand skips the agent's automatic cross-row checks.
 
 ---
 
-<a href="https://github.com/murpiano"><img src="resources/murpiano-signature.png" alt="Authored by murpiano" height="75"></a>
+<a href="https://github.com/murpiano"><img src="resources/murpiano-signature.gif" alt="Authored by murpiano" height="95"></a>
