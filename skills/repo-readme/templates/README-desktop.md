@@ -112,6 +112,11 @@
 
      Say what to download, what the installer does (shortcut, autostart,
      install location), and how updates arrive for each shipped OS.
+     If several versions or installer files are offered, explain which one to
+     choose for each supported OS version and architecture. State whether online
+     and offline installation use different files; if the same file works for
+     both, say so. Use a compact table when it makes several choices clearer.
+     Link published files and label prerelease or unverified builds honestly.
 
      If the build is unsigned, say so here — Windows shows a SmartScreen
      warning ("More info" → "Run anyway"), macOS refuses to open the app

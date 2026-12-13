@@ -104,7 +104,12 @@
      expect (a "allow install from this source" prompt on first sideload).
      Published to a store: link the listing instead and skip the sideload
      prompt note. Neither a store nor a release exists yet: say "Build from
-     source below" and nothing more — still no apology for the absence. -->
+     source below" and nothing more — still no apology for the absence.
+     If several app versions or APK/IPA variants are offered, explain which
+     download fits each supported OS version, device architecture, or edition.
+     State any online/offline difference; if one file serves both, say so.
+     Use a small table when several choices need comparison, and link only
+     published files. Mark prerelease or unverified builds clearly. -->
 
 <One or two sentences.>
 

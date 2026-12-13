@@ -22,6 +22,12 @@ Use **en dash (–)** instead of em dash (—) everywhere in public README text.
 - useful tests, limitations, and links to deeper documentation when relevant.
 
 Use only facts confirmed by the repository. Do not invent features or guarantees.
+When multiple app versions or installable variants are offered, explain in the
+user-facing installation section which one to choose. Name the OS version,
+architecture, edition, or network requirement only when it changes the choice;
+link the matching published downloads. If one file works both online and offline,
+say so instead of presenting two versions. Use a short table when several choices
+would be hard to scan in prose, and identify unverified or unpublished builds.
 For the general template, separate the reader's first use (`Get started` or
 `Install`) from developer setup (`Develop locally`). Keep `Requirements`,
 `Testing`, and `Where things live` only when they convey useful facts; do not

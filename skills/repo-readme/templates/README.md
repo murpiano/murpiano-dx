@@ -71,7 +71,12 @@
      package/library, rename to "## Install" and show the install command
      plus the smallest useful example. For a framework, show its first useful
      workflow. An app links to its live instance or released package and
-     gives only the steps a user needs. Developer setup goes below. -->
+     gives only the steps a user needs. Developer setup goes below.
+     When several installable versions or variants are offered, explain which
+     one to choose and what differs (supported platform/version, architecture,
+     edition, or online/offline requirement). Say when the same file works with
+     and without internet. Use a short table for several choices, link only
+     published downloads, and label unverified builds. -->
 
 <Install or access the product and complete one useful action.>
 

@@ -31,6 +31,11 @@ or other identities without evidence.
 ## Accuracy
 
 Derive commands, paths, versions, and supported features from the repository.
+If users can choose among multiple released versions or installer variants,
+explain the choice in the user-facing installation section. State the relevant
+OS/architecture/edition and whether internet changes the required file; link
+only published downloads and label unverified builds. A short table is useful
+for several choices. If online and offline use the same file, say so plainly.
 Keep examples runnable. Do not claim automation that is not configured.
 
 ## Metadata and badges
