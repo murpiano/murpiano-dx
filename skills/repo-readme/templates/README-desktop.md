@@ -80,7 +80,7 @@
 
 <!-- Navigation follows the action links. Link only to headings kept below;
      separate links with em spaces, not dots. -->
-[What you can do](#what-you-can-do)&emsp;[Install](#install)&emsp;[Requirements](#requirements)&emsp;[Rough edges](#rough-edges)
+[What you can do](#what-you-can-do)&emsp;[Install](#install)&emsp;[Rough edges](#rough-edges)
 
 ## What you can do
 

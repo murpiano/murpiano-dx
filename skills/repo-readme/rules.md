@@ -90,6 +90,9 @@ After the badge row, keep `Download` only for an available release or store
 listing and `Demo` only for a working public instance. Put navigation below
 them. Separate action and navigation links with `&emsp;`,
 without middle dots; omit unavailable actions and navigation targets.
+For code projects, all three README templates use the same navigation:
+`What you can do`, `Install`, `Rough edges`. Keep platform-specific sections
+in the body. A descriptive page links only to its retained headings.
 
 For mobile and desktop apps, use the h1 line GitHub renders under the logo and
 name. If there are no header screenshots, omit the screenshot `<p>` and its
