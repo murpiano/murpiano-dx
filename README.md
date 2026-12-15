@@ -2,6 +2,8 @@
 
 # murpiano-dx
 
+<img src="resources/logo.png" alt="murpiano-dx developer experience overview" width="100%">
+
 Build an application step by step without losing track of decisions across projects or coding agents. murpiano-dx keeps your workflow, rules, and project notes together, with a guided path from setup to release.
 
 [![CI](https://github.com/murpiano/murpiano-dx/actions/workflows/ci.yml/badge.svg)](https://github.com/murpiano/murpiano-dx/actions/workflows/ci.yml)
