@@ -118,7 +118,10 @@ class ReadmeContract(unittest.TestCase):
                                 header.index('<!-- Navigation follows'))
                 self.assertNotIn(' · ', header)
                 navigation = header.split('<!-- Navigation follows', 1)[1].split('-->', 1)[1]
-                self.assertIn(')&emsp;[', navigation)
+                self.assertEqual(
+                    navigation.strip().splitlines()[0],
+                    '[What you can do](#what-you-can-do)&emsp;'
+                    '[Install](#install)&emsp;[Rough edges](#rough-edges)')
 
     def test_platform_template_screenshot_rows(self):
         for name, count, width in (('README-desktop.md', 1, '100%'),

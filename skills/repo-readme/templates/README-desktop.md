@@ -78,9 +78,9 @@
      [Скачать](https://github.com/<owner>/<repo>/releases/latest)&emsp;[Демонстрация](<demo-url>) -->
 [Download](https://github.com/<owner>/<repo>/releases/latest)&emsp;[Demo](<demo-url>)
 
-<!-- Navigation follows the action links. Link only to headings kept below;
-     separate links with em spaces, not dots. -->
-[What you can do](#what-you-can-do)&emsp;[Install](#install)&emsp;[Requirements](#requirements)&emsp;[Rough edges](#rough-edges)
+<!-- Navigation follows the action links. Keep the same three core links as
+     the general and mobile templates; separate with em spaces, not dots. -->
+[What you can do](#what-you-can-do)&emsp;[Install](#install)&emsp;[Rough edges](#rough-edges)
 
 ## What you can do
 

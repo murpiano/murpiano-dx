@@ -60,9 +60,11 @@
      [Скачать](https://github.com/<owner>/<repo>/releases/latest)&emsp;[Демонстрация](<demo-url>) -->
 [Download](https://github.com/<owner>/<repo>/releases/latest)&emsp;[Demo](<demo-url>)
 
-<!-- Navigation follows the action links. Link only to headings kept below;
-     separate links with em spaces, not dots. -->
-[<Anchor>](#<anchor>)&emsp;[<Anchor>](#<anchor>)
+<!-- Navigation follows the action links. Use the same three core links as
+     the mobile and desktop templates for code projects. For a personal-brand
+     page, replace this row with links to headings actually kept below.
+     Separate links with em spaces, not dots. -->
+[What you can do](#what-you-can-do)&emsp;[Install](#install)&emsp;[Rough edges](#rough-edges)
 
 ## What you can do
 <!-- Universal. For personal-brand, rename to "## About" and describe the
