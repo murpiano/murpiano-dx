@@ -86,6 +86,10 @@ a public repository and at least one published release. The License badge
 requires a `LICENSE` file; it belongs in the top badge row, never the footer.
 Remove stale badges.
 
+In public README prose, use en dashes (–), not em dashes (—). Do not use dots
+or dot-like glyphs as visual separators between links, actions, badges, or
+sections; keep sentence periods and technical identifiers intact.
+
 After the badge row, keep `Download` only for an available release or store
 listing and `Demo` only for a working public instance. Put navigation below
 them. Separate action and navigation links with `&emsp;`,

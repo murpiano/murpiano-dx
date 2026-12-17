@@ -12,7 +12,12 @@ Write for humans in clear English. Keep detailed agent instructions in `AGENTS.m
 and skills. Preserve an existing agent entry-point notice as the first README line;
 template corrections must not remove it. Product documentation about AI is allowed.
 
-Use **en dash (–)** instead of em dash (—) everywhere in public README text.
+Use **en dash (–)** instead of em dash (—) in public README prose. Preserve
+hyphens in code, commands, filenames, URLs, and Markdown syntax. Do not use
+dots or dot-like glyphs (`.`, `·`, `•`, `∙`, `⋅`) as visual separators between
+links, actions, badges, or sections. Separate adjacent links with `&emsp;`;
+use Markdown headings and blank lines elsewhere. Sentence periods are normal
+punctuation.
 
 ## Required content
 
