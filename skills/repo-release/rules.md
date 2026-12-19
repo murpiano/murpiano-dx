@@ -36,23 +36,21 @@ A release request includes updating the public README release references; do not
 leave this as a separate task or ask for approval again. A release is not complete
 until the published README points users to the release just published.
 
-1. Audit every release reference: header Download action, installation Download
-   action, release badge image and destination, version text, platform/architecture
-   tables, and direct asset links. Update all current-release references together;
-   retain intentionally older compatibility variants only with explicit labels.
-2. Do not assume `/releases/latest` selects the new release: GitHub excludes
-   prereleases from that route. For a prerelease, or whenever latest resolves to
-   another version, use `/releases/tag/<new-tag>` for both Download actions and
-   the badge destination. Configure the badge to show the intended release
-   (include prereleases or pin its version). Preserve the prerelease warning;
-   never mark a release stable just to fix a link.
-3. Prepare the README changes with the release. Publish them to the default
-   branch before declaring completion. If a version is assigned automatically,
-   update the references as part of the release workflow and wait for that update.
-4. After publication, inspect the actual GitHub-rendered README and follow both
-   Download actions and the release badge. Confirm their final destinations and
-   displayed version match the intended tag. Verify every installer link against
-   the published asset list and confirm the files can be downloaded.
+1. Audit the header and installation Download actions, release badge, version
+   text, platform table, and asset links. For stable releases with unchanged
+   asset filenames, keep `/releases/latest` for the badge and Download actions,
+   and `/releases/latest/download/<exact-asset-filename>` for installer links.
+   Keep the current release version out of prose and asset labels. Change the
+   README only when supported platforms, asset filenames, or release status
+   require it; label intentionally older compatibility variants explicitly.
+2. GitHub excludes prereleases from `latest`. If a prerelease is the intended
+   download, use `/releases/tag/<new-tag>` for both Download actions and the
+   badge destination, and explicit tagged asset URLs. Configure the badge to
+   show that prerelease. Preserve its warning; never mark it stable to fix a link.
+3. Publish any required README changes to the default branch with the release.
+4. After publication, inspect the GitHub-rendered README. Confirm `latest` or
+   explicit tag links reach the intended release and every installer link points
+   to a published, downloadable asset. Confirm the badge shows the intended tag.
 5. Report completion only after these checks pass. Local Markdown edits, a green
    build, or updating only the installer table do not satisfy this gate.
 

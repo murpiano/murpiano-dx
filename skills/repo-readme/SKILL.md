@@ -96,6 +96,17 @@ workflow exists, a Release badge only for a public repository with releases, and
 a License badge only when `LICENSE` exists — the License badge lives in the top
 badge row; never repeat a license link in the footer once it's there.
 
+For GitHub Releases with stable, unchanged asset filenames, link the release
+badge and both Download actions to `/releases/latest`. Link each installer in
+the platform table to `/releases/latest/download/<exact-asset-filename>`; use
+the exact published filename as the label, without a version suffix. Do not
+hardcode the current release version in surrounding README prose. This keeps
+the README current across stable releases when the asset names and supported
+platforms stay the same. Verify that `latest` resolves to the intended stable
+release and that every asset URL works. GitHub excludes prereleases from
+`latest`; use explicit tag and asset URLs while a prerelease is the intended
+download, and update them when the intended release changes.
+
 Below the badges, show a plain `Download` link only when a release or store
 listing offers an installable artifact. Show a `Demo` link beside it only when
 a working public instance can be tried; either link may appear alone. Put the
