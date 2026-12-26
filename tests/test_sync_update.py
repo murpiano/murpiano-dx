@@ -74,3 +74,15 @@ class SkillsUpdateStaysCurrentExceptNamedOverrides(unittest.TestCase):
             (self.workspace / 'skills/example-skill/SKILL.md').read_text(), 'old rule\n')
         self.assertEqual(
             (self.workspace / self.override_relative).read_text(), 'default template\n')
+
+    def test_platform_readme_overrides_survive_update(self):
+        for name in ('README-mobile.md', 'README-desktop.md'):
+            with self.subTest(template=name):
+                relative = Path('skills/repo-readme/templates') / name
+                incoming = self.source / relative
+                incoming.write_text('distribution footer\n')
+                existing = self.workspace / relative
+                existing.parent.mkdir(parents=True, exist_ok=True)
+                existing.write_text('personal footer\n')
+                self.sync.update_skills_tree(self.source / 'skills', self.workspace / 'skills')
+                self.assertEqual(existing.read_text(), 'personal footer\n')

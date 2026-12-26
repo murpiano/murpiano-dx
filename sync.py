@@ -169,7 +169,7 @@ def update_skills_tree(source, target):
     rules/ (see global/agent-rules.md) - so a bugfix there must reach an
     already-provisioned workspace the same way a global/ change does, not
     sit frozen at whatever version first installed it. The exception is
-    narrow and explicit: exactly the paths in TEMPLATE_LOCATIONS (e.g.
+    narrow and explicit: the paths in TEMPLATE_LOCATIONS plus the mobile/desktop README variants (e.g.
     repo-readme/templates/README.md, repo-release/templates/release-notes.md)
     - select_template()'s own precedence rule depends on a personal copy
     there staying exactly as the owner left it. This is deliberately not
@@ -181,6 +181,8 @@ def update_skills_tree(source, target):
     frontend-web-styles, repo-readme/templates/LICENSE, ...).
     """
     preserved = {relative.relative_to('skills') for relative in TEMPLATE_LOCATIONS.values()}
+    preserved.update(Path('repo-readme/templates') / name
+                     for name in ('README-mobile.md', 'README-desktop.md'))
     for item in source.rglob('*'):
         relative = item.relative_to(source)
         destination = target / relative
