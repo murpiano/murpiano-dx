@@ -6,7 +6,9 @@ children of its own.
 
 ```mermaid
 flowchart TD
-    concept[frontend-styling-concept] --> web["frontend-web-styles<br/>(default: CSS Modules)"]
+    concept[frontend-styling-concept] --> web["frontend-web-styles<br/>(alternative: CSS Modules)"]
+    concept --> tailwind["frontend-web-styles-tailwind (default)"]
+    concept --> penpot[frontend-penpot]
     concept --> setup[frontend-project-setup]
     web -. reads .-> setup
 ```
@@ -14,10 +16,11 @@ flowchart TD
 ## Nodes
 
 - **`frontend-web-styles`** — implementation for browser/Electron/Tauri.
-  Marked **default** for that platform row in
-  `frontend-styling-concept/SKILL.md`. No alternative implementation
-  exists yet (e.g. a future `frontend-web-styles-tailwind`); when one is
-  added, it is named here too, as a non-default sibling.
+  CSS Modules alternative for established or explicitly chosen stacks.
+- **`frontend-web-styles-tailwind`** — default implementation for new React
+  browser/Electron/Tauri applications, using Tailwind and shadcn/ui.
+- **`frontend-penpot`** — design, token and reusable-component workflow
+  before full application implementation; shared platform handoff.
 - **`frontend-project-setup`** — guided step-by-step setup for a new
   frontend project; applies this concept and the chosen implementation
   without re-deciding them.

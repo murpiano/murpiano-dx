@@ -5,6 +5,10 @@ description: Use when styling components in a browser, Electron, or Tauri app â€
 
 # Web styling (browser, Electron, Tauri)
 
+CSS Modules alternative for existing or explicitly chosen projects. New React
+web-rendered applications default to
+[frontend-web-styles-tailwind](../frontend-web-styles-tailwind/SKILL.md).
+
 Scope: CSS Modules, design tokens, global reset, naming, light/dark
 theming for anything that renders through a browser engine â€” a plain web
 app, an Electron app, or a Tauri app render the same way, so they share

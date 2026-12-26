@@ -25,8 +25,9 @@ application type and language — read its decision, don't re-ask it. If
 this skill is somehow entered directly (stack-selection was skipped),
 run stack-selection's Step 1 first instead of guessing the platform here.
 
-- Browser/Electron/Tauri → a skill exists (`frontend-web-styles`). Proceed
-  to Step 2 stating its conventions directly.
+- Browser/Electron/Tauri → use `frontend-web-styles-tailwind` for new React applications;
+  preserve `frontend-web-styles` for an established CSS Modules stack. Proceed
+  to Step 1a, then state the settled conventions.
 - React Native or another engine → no platform skill exists yet in this
   framework. Say so explicitly, then propose drafting one together
   (mirroring `frontend-web-styles`'s structure: mechanism, token
@@ -34,18 +35,26 @@ run stack-selection's Step 1 first instead of guessing the platform here.
   writing any project code — do not improvise an unwritten convention
   silently.
 
+## Step 1a — design the application
+
+For a full new application, complete
+[frontend-penpot](../frontend-penpot/SKILL.md): key flows, shared tokens,
+component instances and responsive screens before product screen code.
+Read [frontend-design-system](../frontend-design-system/SKILL.md) for the
+shadcn foundation and platform limits. Record file links and token authority.
+
 ## Step 2 — state the settled architecture
 
 For a covered platform, state these as already-decided, not as a question:
 
-1. Token source of truth — one file, dark-default + override block (see
+1. Token source of truth — one editable authority with platform exports and explicit themes (see
    `frontend-styling-concept` rule 1 and the platform skill's token
    template).
-2. Style colocation — one style file per component, named after it,
-   right next to it (rule 2).
-3. Isolation mechanism for this platform (rule 3) — e.g. CSS Modules for
-   web.
-4. Baseline reset (rule 4) — e.g. `normalize.css` for web, applied once
+2. Style colocation — utility classes/variants in the component, or
+   a colocated style file for the selected alternative (rule 2).
+3. Isolation mechanism for this platform (rule 3) — Tailwind utilities and component variants for
+   new React web renderers.
+4. Baseline reset (rule 4) — Tailwind baseline reset for the default; normalize.css for CSS Modules, applied once
    before any token or component style.
 
 Only pause for input here if the project has a concrete reason the
@@ -66,6 +75,12 @@ Give each feature folder created here the shape
 `frontend-component-structure` describes (one `index.ts` public-API
 barrel per feature folder, not per component) from the start — easier
 than retrofitting it once other code already imports a deep path.
+
+## Step 3a — verify the running result
+
+Compare implemented screens and states with Penpot. Apply
+[frontend-quality](../frontend-quality/SKILL.md) before release and record
+performance budgets in the existing project profile.
 
 ## Step 4 — record anything new
 

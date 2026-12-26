@@ -647,3 +647,12 @@ it live only in a conversation; remove it once it's actually done
   (Identity section's One-line description, Team, Project status):
   these have no "options" to compare — they're just what the project
   is, not a choice between named alternatives.
+
+
+## Frontend design and quality workflow (2026-12-26)
+
+Implemented: Penpot-first full application design with token/instance verification;
+shadcn/ui + Tailwind default for new React web renderers; shared native token
+exports; reproducible web acceptance via `frontend-quality`. This supersedes
+older CSS Modules/Radix default and optional-only design-handoff decisions above.
+Existing stacks are preserved. No retroactive application migration is implied.

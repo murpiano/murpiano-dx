@@ -83,8 +83,8 @@ confirm them in this order every time (see `repo-init`'s own rule).
 | Auth / session handling (frontend) | none — no accounts / login-redirect flow, protected routes, session storage (name the approach) | `frontend-auth` |
 | State management | Redux / Zustand / Context API / MobX / Recoil / none | `frontend-stack-selection` |
 | Data fetching | REST client / GraphQL client (Apollo, urql) / tRPC / server actions | `frontend-stack-selection` |
-| Design system / shared components | none — feature-local only / shared component library (name its location) | `frontend-design-system` |
-| Styling approach | CSS Modules / Tailwind / SCSS+BEM / CSS-in-JS (Emotion, styled-components) / vanilla-extract | `frontend-styling-concept` |
+| Design system / shared components | shadcn/ui foundation + shared UI location; Penpot file and component mapping; custom components feature-local until promoted | `frontend-design-system` |
+| Styling approach | Tailwind + shadcn/ui (new React web-rendered apps) / existing project approach; canonical token source and export mapping | `frontend-styling-concept` |
 | Theming / dark mode | none / light+dark / multi-brand | `frontend-theming` |
 | Motion/animation approach | CSS transitions only / library (name it) / none stated | `frontend-motion` |
 | Forms & validation | none built yet / client-only / client+server — library (name it) or hand-rolled | `frontend-forms` |
@@ -163,7 +163,7 @@ mechanism a custom backend implements.
 
 | Field | Value | Governed by |
 |---|---|---|
-| Performance budget | | `frontend-performance` |
+| Performance budget | LCP <= 2.5s, INP <= 200ms, CLS <= 0.1 at field p75; lab profiles, Lighthouse budget and bundle budget; see `frontend-quality` | `frontend-performance` |
 | Accessibility target | WCAG 2.2 AA (framework default) / AAA / none stated | `frontend-accessibility` |
 | i18n / l10n (ask explicitly — see project-profile/SKILL.md) | yes — languages: _ / no | `frontend-i18n` |
 | Primary market / user jurisdiction (ask explicitly — see project-profile/SKILL.md) | Russia / EU / US / global, no specific jurisdiction / other (name it) — can be more than one | `repo-hosting` |

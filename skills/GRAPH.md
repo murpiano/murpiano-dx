@@ -21,7 +21,7 @@ flowchart TD
     testing[frontend-testing]
     a11y[frontend-accessibility]
     security[frontend-security]
-    perf[frontend-performance]
+    quality[frontend-quality] --> perf[frontend-performance]
     resilience[frontend-resilience]
     i18n[frontend-i18n]
     routing[frontend-routing]
@@ -90,6 +90,8 @@ flowchart TD
 - **`frontend-security`** — domain: the frontend-rendering XSS
   boundary — when raw HTML (`dangerouslySetInnerHTML`, a user-derived
   URL) needs sanitizing vs. when a static/trusted source is fine as-is.
+- **`frontend-quality`** — web acceptance: reproducible performance audits,
+  WCAG 2.2 AA checks, critical flows, compatibility and lab/field evidence.
 - **`frontend-performance`** — domain: bundle size, Core Web Vitals
   (LCP/INP/CLS), and code-splitting — when a heavy feature needs
   lazy-loading and what "fast enough" numerically means.
