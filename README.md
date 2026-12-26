@@ -7,7 +7,6 @@
 Build an application step by step without losing track of decisions across projects or coding agents. murpiano-dx keeps your workflow, rules, and project notes together, with a guided path from setup to release.
 
 [![CI](https://github.com/murpiano/murpiano-dx/actions/workflows/ci.yml/badge.svg)](https://github.com/murpiano/murpiano-dx/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/murpiano/murpiano-dx?color=informational)](https://github.com/murpiano/murpiano-dx/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
 
 [Demo](https://murpiano.github.io/murpiano-dx/)
@@ -38,6 +37,8 @@ Build an application step by step without losing track of decisions across proje
 | --- | --- |
 | Project setup | New GitHub repo, private/public, [Kysaro](https://github.com/murpiano/kysaro) Git linter |
 | App build | Platform → frontend → backend → infra, each with a reasoned default |
+| UI design | Penpot mockups, shared tokens and reusable components; shadcn/ui + Tailwind for new React web renderers |
+| Web quality | Core Web Vitals, WCAG 2.2 AA, critical flows and browser/device checks |
 | Git | Branches, Conventional Commits, PRs, merges |
 | Docs | README, description, badges |
 | CI / release | Tests, checks, versioning, release notes |
@@ -103,7 +104,9 @@ Supported session hooks and explicit task completion synchronize saved files:
 - **Session end** / **task done** – commits and sends saved files.
 
 Without an origin, sync stays local-only. Conflicts keep both versions in
-Git; nothing force-pushed. Session start checks for a newer release; the agent asks before updating.
+Git; nothing force-pushed. Session start checks for a newer main revision; the agent asks before updating.
+Framework updates use `bash sync.sh update --fetch main`; GitHub Releases
+and automatic npm publication are disabled for this repository.
 
 #### Another machine
 

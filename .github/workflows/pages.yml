@@ -14,34 +14,21 @@ permissions:
   deployments: write
 
 jobs:
-  cleanup:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Delete old deployments
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          ids=$(gh api "repos/${{ github.repository }}/deployments" \
-            -X GET -f environment=github-pages --jq '.[].id')
-          for id in $ids; do
-            gh api "repos/${{ github.repository }}/deployments/$id/statuses" \
-              -X POST -f state=inactive 2>/dev/null || true
-            gh api "repos/${{ github.repository }}/deployments/$id" \
-              -X DELETE 2>/dev/null || true
-          done
-
   deploy:
-    needs: cleanup
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     permissions:
+      contents: read
+      deployments: write
       pages: write
       id-token: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Generate current pipeline data
+        run: python3 scripts/build-demo-data.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload schema
@@ -51,3 +38,14 @@ jobs:
       - name: Deploy latest main
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published demo
+        env:
+          DEMO_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          curl --fail --location --retry 5 --retry-delay 5 "$DEMO_URL" -o /tmp/demo.html
+          curl --fail --location --retry 5 --retry-delay 5 "${DEMO_URL%/}/demo-data.json" -o /tmp/demo-data.json
+          cmp docs/demo-data.json /tmp/demo-data.json
+      - name: Keep only the verified deployment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/cleanup-deployments.sh

@@ -21,7 +21,7 @@ flowchart TD
     testing[frontend-testing]
     a11y[frontend-accessibility]
     security[frontend-security]
-    perf[frontend-performance]
+    quality[frontend-quality] --> perf[frontend-performance]
     resilience[frontend-resilience]
     i18n[frontend-i18n]
     routing[frontend-routing]
@@ -90,6 +90,8 @@ flowchart TD
 - **`frontend-security`** — domain: the frontend-rendering XSS
   boundary — when raw HTML (`dangerouslySetInnerHTML`, a user-derived
   URL) needs sanitizing vs. when a static/trusted source is fine as-is.
+- **`frontend-quality`** — web acceptance: reproducible performance audits,
+  WCAG 2.2 AA checks, critical flows, compatibility and lab/field evidence.
 - **`frontend-performance`** — domain: bundle size, Core Web Vitals
   (LCP/INP/CLS), and code-splitting — when a heavy feature needs
   lazy-loading and what "fast enough" numerically means.
@@ -142,11 +144,11 @@ flowchart TD
   handling, PII scrubbing. The reporting counterpart to
   `frontend-resilience`'s error boundary.
 - **`frontend-authorship`** — domain: embedding the "Authored by
-  murpiano" signature in a project. Two variants — dynamic (default:
-  interactive paw animation, eyes track cursor, golden glow) and static
-  (CSS hover-lift only, no JS). Read this skill before adding or updating
-  the signature; it covers asset sources, React integration via the TS
-  module, and placement rules.
+  murpiano" signature in a project. Four HTML variants: Static (CSS-only),
+  Loop (autonomous animation plus click/tap swats), Touch (scroll/tap),
+  and Desktop (hover/cursor). Read this skill before adding or updating
+  the signature; it covers asset sources, variant choice, Desktop React
+  integration via the TS module, and placement rules.
 - **`repo-*` lifecycle group** — not a domain-architecture chain, a
   parallel category: repository lifecycle skills, each independent and
   triggered by its own task (not by `stack-selection`):

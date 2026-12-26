@@ -121,6 +121,15 @@ TypeScript codebase/monorepo; **GraphQL** only once a second real client
 actually exists (not speculatively, same two-strikes reasoning
 `frontend-design-system` uses for components).
 
+## Design and acceptance handoff
+
+After selecting the stack, new full applications follow
+[frontend-penpot](../frontend-penpot/SKILL.md) before screen implementation.
+New React web renderers default to shadcn/ui + Tailwind through
+[frontend-design-system](../frontend-design-system/SKILL.md).
+Apply [frontend-quality](../frontend-quality/SKILL.md) for web acceptance.
+Native renderers share exported tokens and design rules, not React DOM widgets.
+
 ## What this skill does not cover
 
 Whether there's a frontend at all, or the language (`stack-selection`).

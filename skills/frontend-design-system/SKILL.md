@@ -14,34 +14,28 @@ values (color, spacing, type scale) are `frontend-styling-concept`'s
 job, not this skill's — a design system *consumes* those tokens, it
 doesn't define new ones.
 
-## Foundation: don't build primitives from scratch
+**Default:** shadcn/ui + Tailwind for new React web renderers; custom business components stay feature-local until promoted.
 
-Before the promotion question below even comes up: what are shared
-components actually built *out of*? Building every primitive (dialog,
-dropdown, popover — anything with real accessibility/focus-management
-behavior) from scratch is real, avoidable work with real bug surface
-(focus traps, ARIA roles, keyboard nav are each individually easy to
-get subtly wrong). **This row's right answer depends on the project's
-own Styling approach row (`frontend-styling-concept`) — it is not
-independent of it**, since `frontend-styling-concept`'s own recorded
-default is CSS Modules, not Tailwind, and shadcn/ui's generated
-components are authored in Tailwind.
+## Foundation: shadcn/ui for new React web renderers
 
-| Option | Strengths | Weaknesses | Pick it when |
+Default: shadcn/ui + Tailwind for new React browser, Electron and Tauri
+applications. The copied component source is owned by the project; its
+runtime dependencies still need maintenance. Use
+[frontend-web-styles-tailwind](../frontend-web-styles-tailwind/SKILL.md).
+Preserve established stacks unless migration is requested.
+
+| Option | Strength | Tradeoff | Use when |
 |---|---|---|---|
-| **Radix UI primitives directly + CSS Modules** | Headless accessible primitives as a real npm dependency, styled with this framework's own default mechanism — no second styling system introduced alongside it | More assembly required than shadcn's pre-built components | **Default** — matches `frontend-styling-concept`'s actual recorded default (CSS Modules), not a second, conflicting styling system |
-| **shadcn/ui** | Copy-paste components (via its CLI) built on accessible headless primitives (Radix, or Base UI in newer shadcn projects) — you own the generated code outright, no runtime dependency to version-bump | Requires Tailwind — adopting shadcn/ui means adopting Tailwind as this project's styling approach too, a real, stated deviation from `frontend-styling-concept`'s CSS Modules default, not a free add-on | A project has *already* chosen Tailwind for its Styling approach row (a stated, non-default choice per `frontend-styling-concept`'s own override rule) — then shadcn/ui is the right default foundation on top of that choice |
-| **MUI / Ant Design** | Complete, fully-styled component sets out of the box (Material Design / enterprise-data-table-heavy, respectively) | Harder to make *not* look like Material Design or Ant's own aesthetic — real friction for a distinctive visual identity (see `frontend-design`); also its own styling system (Emotion/CSS-in-JS for MUI), same cross-row dependency as shadcn/ui | A large, data-table-heavy internal tool where shipping speed matters more than visual distinctiveness, or the team already standardized on one |
+| shadcn/ui + Tailwind | Reusable styled foundation, customizable source | Maintain copied code and dependencies | Default for new compatible React apps |
+| Headless primitives + CSS Modules | Fits an existing CSS Modules system | More styling and assembly | Existing stack or explicit project requirement |
+| Established component suite | Existing team conventions and coverage | Its visual and styling constraints | Project already uses it or has a concrete need |
+| Native widget toolkit | Platform integration | Separate component implementation | Native renderer; share tokens and design rules |
 
-**Default: Radix UI primitives styled with CSS Modules**, matching
-`frontend-styling-concept`'s actual recorded default — **shadcn/ui only
-once Tailwind is this project's own stated Styling-approach choice**,
-never adopted as a silent side effect of wanting shadcn's components.
-This is the primitive layer underneath everything the promotion rule
-below governs, not a replacement for that rule (a promoted component
-still only gets copied
-into the shared tier once it has two real consumers, same as any other
-component).
+Full applications first build tokens, reusable components and screens through
+[frontend-penpot](../frontend-penpot/SKILL.md). Import only needed primitives
+into the project's FSD shared UI layer. These foundational primitives may be
+shared from their first actual use; the promotion threshold below applies
+to custom business components. Do not import an entire speculative catalog.
 
 ## Default: feature-local until promoted, not a shared folder from day one
 
@@ -64,7 +58,7 @@ state, not a gap to fill.
    (a destructive confirm vs. a primary submit) are not automatically
    one shared component — check whether they're expected to change
    together before merging them.
-2. **Move it to the shared tier** (`src/components/<Name>/`, same
+2. **Move it to the shared tier** (the project's shared UI layer, normally `src/shared/ui/<name>/`, same
    internal shape as a feature folder — co-located styles, its own
    barrel) and update both call sites to import from there instead of
    from each other's feature folder (a cross-feature deep import is

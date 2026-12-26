@@ -1,6 +1,6 @@
 ---
 name: frontend-performance
-description: Use when adding a dependency, a heavy visual feature (map, 3D, chart, animation-heavy view), or a new route — anything that can grow the bundle or slow first render. Not about CI build speed or backend latency.
+description: Use when adding a dependency, a heavy visual feature (map, 3D, chart, animation-heavy view), or a new route — anything that can grow the bundle or slow first render. Also use when setting new web application acceptance budgets or preparing a release. Not about CI build speed or backend latency.
 ---
 
 # Frontend performance
@@ -49,12 +49,15 @@ requirements → Performance budget.
 
 ## Default budget
 
-State a number once a project has a real concern (an initial-load JS
+For every new web application, apply
+[frontend-quality](../frontend-quality/SKILL.md) and record the LCP/INP/CLS
+targets, lab profile and bundle budget in the project profile.
+State a project-specific bundle number (an initial-load JS
 budget, e.g. "≤200KB gzipped for the main chunk" is a common starting
 point) — don't leave `project-profile.md`'s Performance budget row as
-silently blank forever; "not stated — no measured concern yet" is a
-valid explicit value for a low-traffic/personal project, different
-from never having thought about it.
+silently blank forever; new applications must not defer all performance checks until users complain.
+Existing projects keep their recorded budgets, adding a measured baseline
+when release or performance work brings this row into scope.
 
 ## What already existing code tells you
 

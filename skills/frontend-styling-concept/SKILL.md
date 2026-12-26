@@ -20,14 +20,15 @@ Governs `project-profile.md` fields: Frontend → Styling approach.
    breakpoints, motion — defined once, per project, not duplicated per
    platform. Every platform-specific style file *consumes* tokens; none
    of them invents its own copy of a value.
-2. **Style colocated with its component.** The file that holds a
-   component's styles lives next to that component, named after it.
+2. **Style colocated with its component.** Component styles live in its
+   utility classes/variant definitions or a colocated style file.
    Deleting the component deletes its styles; nothing orphaned in a
    shared tree.
 3. **Scope isolated per component.** A style written for one component
    must not leak into or collide with another component's names. The
-   mechanism that guarantees this differs per platform (below), but the
-   guarantee itself is non-negotiable everywhere.
+   mechanism differs per platform. Tailwind utilities are deliberately
+   global single-purpose rules; component-specific selectors must remain
+   scoped and must not override unrelated components.
 4. **Baseline reset before tokens apply.** Every render engine ships its
    own default rendering quirks (a browser's default stylesheet, a
    native widget's default padding, a platform's default font). Those
@@ -101,7 +102,7 @@ convention.
 
 | Platform | Isolation mechanism | Style authoring | Token consumption | Baseline reset | Global application point |
 |---|---|---|---|---|---|
-| Browser, Electron, Tauri (Chromium/WebKit) | CSS Modules (`*.module.css`, build-time scoped class names) | Plain CSS (native nesting, custom properties) — no Sass/SCSS | `:root` CSS custom properties | `normalize.css` against the browser's default stylesheet | `global.css`, imported once at the app entry |
+| Browser, Electron, Tauri (Chromium/WebKit) | Tailwind utilities and component variant composition; local CSS only when needed | Tailwind + shadcn/ui for new React apps; CSS Modules for existing/explicit alternative projects | `:root` CSS custom properties | Tailwind baseline reset once; normalize.css for the CSS Modules alternative | `global.css`, imported once at the app entry |
 | React Native / Expo | File scope: `Component.styles.ts` next to `Component.tsx` | `StyleSheet.create({...})`, plain JS objects | imported JS/TS token module | neutralize per-platform default quirks (iOS/Android default `TextInput` padding, safe-area insets, default font) in one shared file | a root theme/context provider wrapping the app |
 | Other native UI engine (WinUI/AppKit/Qt/...) | that engine's own style/resource system | platform-native (XAML, Storyboard, QML, ...) | tokens exported to that platform's resource format | that engine's own default-style override, applied once at the app/window root | the engine's own app-wide resource dictionary or theme object |
 
@@ -116,14 +117,17 @@ pre-build a skill for a platform nothing here targets yet.
 
 A platform row can end up with more than one implementation skill — the
 same platform, a different concrete technology (e.g. browser styling via
-plain CSS Modules today, via Tailwind in some future project). When that
+Tailwind by default, CSS Modules for an established stack). When that
 happens:
 
 - **Exactly one is marked default** in this table, and is what gets
   proposed first for new work on that platform — not re-decided per
   project.
-- **Default row, current:** Browser/Electron/Tauri → `frontend-web-styles`
-  (CSS Modules, plain CSS). No alternative exists yet.
+- **Default row, current:** Browser/Electron/Tauri → `frontend-web-styles-tailwind`; `frontend-web-styles`
+  is the CSS Modules alternative for existing or explicitly chosen projects.
+  New React browser/Electron/Tauri projects default to
+  [frontend-web-styles-tailwind](../frontend-web-styles-tailwind/SKILL.md)
+  (Tailwind + shadcn/ui).
 - **Adding an alternative:** write it as its own skill
   (`frontend-web-styles-<technology>`, following the same shape:
   mechanism, token consumption, baseline reset, global application
@@ -143,31 +147,27 @@ happens:
    above) — before any token or component style exists, so every later
    style is written against a known-zero starting point.
 1. Decide the project's token values once (palette, spacing scale, type
-   scale, breakpoints, motion curve). This lives in exactly one place —
-   for web, that is the `:root` block described in `frontend-web-styles`.
+   scale, breakpoints, motion curve). Record one editable authority using `frontend-penpot`; platform token
+   files consume its exports.
 2. Pick the platform row above. Read that platform's skill
-   (`frontend-web-styles` for browser/Electron/Tauri) for the concrete
+   (`frontend-web-styles-tailwind` by default for React web renderers) for the concrete
    file layout and authoring rules.
 3. If the project targets more than one platform (e.g. a web app and a
-   React Native app sharing a brand), keep the token *values* identical
-   across both, generated or hand-copied from one canonical source —
-   never let the web and native palettes drift independently.
+   React Native app sharing a brand), share semantic roles and canonical values through platform exports.
+   Document necessary unit, typography and native interaction adaptations;
+   never let independent copies drift.
 
-## Design handoff (build-trigger, not default-on)
+## Design handoff
 
-No formal designer-handoff pipeline is this skill's default — a
-solo JS/TS developer doing their own visual design (per
-`frontend-design`) has no separate "design tool" source of truth to
-sync; the token file described above already *is* the single source.
-Add a Figma-based handoff only once a dedicated designer (not the same
-person writing the code) is actually on the project: Figma Variables
-exported to match this skill's token names 1:1 (via Tokens Studio or an
-equivalent plugin) — the token file stays the source of truth either
-way, Figma becomes a second place that must stay in sync with it, not a
-replacement for it.
+Full new applications use [frontend-penpot](../frontend-penpot/SKILL.md)
+before screen implementation. Choose and record one editable token authority
+and export direction; CSS/native outputs consume it. Existing applications
+keep their current system for scoped changes. Native renderers share tokens
+and design intent, with platform-specific widgets; shadcn React DOM components
+are reusable only in compatible web renderers.
 
 ## What this skill does not cover
 
-Component-level naming, CSS Modules file layout, the global reset, dark/
-light theming mechanics — all in `frontend-web-styles`. This skill only
-answers "which mechanism, and why is it still the same system."
+Concrete authoring: [Tailwind](../frontend-web-styles-tailwind/SKILL.md) or
+[CSS Modules](../frontend-web-styles/SKILL.md). Release acceptance:
+[frontend-quality](../frontend-quality/SKILL.md).
