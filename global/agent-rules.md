@@ -14,8 +14,8 @@ The shared rules source is `{{ROOT}}/skills/`; editable user overrides are in
 commits and PRs — `repo-commit`, README and metadata — `repo-readme`, releases and CI —
 `repo-release`. Adding or updating the "Authored by murpiano" badge (authorship,
 авторство, авторская подпись) in any project — `frontend-authorship`: the badge
-is a branded interactive component (cat chases cursor), not a copyright line;
-read the skill before writing any code. Creating or integrating the project logo
+has four HTML variants (Static, Loop, Touch, Desktop), not a copyright line;
+read the skill and choose the variant for the input surface before writing code. Creating or integrating the project logo
 (логотип, иконка, лого) — `repo-logo`: two assets per project (`<app>.png` full
 icon, `<app>-logo.png` tray/shortcut circle); Stage 1 AI generation instructions
 are in `murpiano-brand/logo/factory/INSTRUCTIONS.md`. For requested migration of existing agent files out of a project's
