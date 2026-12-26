@@ -14,6 +14,8 @@ values (color, spacing, type scale) are `frontend-styling-concept`'s
 job, not this skill's — a design system *consumes* those tokens, it
 doesn't define new ones.
 
+**Default:** shadcn/ui + Tailwind for new React web renderers; custom business components stay feature-local until promoted.
+
 ## Foundation: shadcn/ui for new React web renderers
 
 Default: shadcn/ui + Tailwind for new React browser, Electron and Tauri

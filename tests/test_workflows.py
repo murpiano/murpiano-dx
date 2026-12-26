@@ -695,13 +695,6 @@ class Workflows(unittest.TestCase):
         spec.loader.exec_module(module)
         return module
 
-    def test_semver_tuple_orders_versions(self):
-        module = self.dx_module()
-        self.assertEqual(module.semver_tuple('v1.2.3'), (1, 2, 3))
-        self.assertEqual(module.semver_tuple('v1.2.3-rc1'), (1, 2, 3))
-        self.assertLess(module.semver_tuple('v1.9.9'), module.semver_tuple('v2.0.0'))
-        self.assertEqual(module.semver_tuple('v1'), (1, 0, 0))
-
     def build_workspace_and_version(self, version):
         workspace = self.base / 'workspace'
         env = self.env.copy()
@@ -713,25 +706,32 @@ class Workflows(unittest.TestCase):
         (workspace / '.murpiano-dx-version').write_text(version + '\n')
         return workspace, env
 
-    def fake_release(self, tag_name, body='Fixed a thing.'):
-        path = self.base / 'release.json'
-        path.write_text(json.dumps({'tag_name': tag_name, 'body': body,
-                                    'html_url': f'https://example.invalid/{tag_name}'}))
+    def fake_revision(self, sha, message='Fixed a thing.'):
+        path = self.base / 'revision.json'
+        path.write_text(json.dumps({'sha': sha, 'commit': {'message': message},
+                                    'html_url': f'https://example.invalid/{sha}'}))
         return f'file://{path}'
 
-    def test_check_for_update_notices_a_newer_release(self):
+    def test_check_for_update_notices_a_newer_main_revision(self):
         workspace, env = self.build_workspace_and_version('v1.0.0')
-        env['MURPIANO_DX_RELEASE_API'] = self.fake_release('v2.0.0', 'Fixed a thing.')
+        env['MURPIANO_DX_UPDATE_API'] = self.fake_revision('a' * 40)
         result = subprocess.run(['bash', str(workspace / 'sync.sh'), 'start'],
                                 cwd=workspace, env=env, text=True, capture_output=True, check=True)
-        self.assertIn('v2.0.0 is available', result.stdout)
+        self.assertIn('main@aaaaaaaaaaaa is available', result.stdout)
         self.assertIn('this workspace is on v1.0.0', result.stdout)
         self.assertIn('Fixed a thing.', result.stdout)
-        self.assertIn('sync.sh update --fetch v2.0.0', result.stdout)
+        self.assertIn('sync.sh update --fetch main', result.stdout)
 
     def test_check_for_update_is_silent_when_already_current(self):
-        workspace, env = self.build_workspace_and_version('v2.0.0')
-        env['MURPIANO_DX_RELEASE_API'] = self.fake_release('v2.0.0')
+        workspace, env = self.build_workspace_and_version('a' * 40)
+        env['MURPIANO_DX_UPDATE_API'] = self.fake_revision('a' * 40)
+        result = subprocess.run(['bash', str(workspace / 'sync.sh'), 'start'],
+                                cwd=workspace, env=env, text=True, capture_output=True, check=True)
+        self.assertNotIn('is available', result.stdout)
+
+    def test_check_for_update_is_silent_on_network_failure(self):
+        workspace, env = self.build_workspace_and_version('a' * 40)
+        env['MURPIANO_DX_UPDATE_API'] = 'file:///nonexistent/revision.json'
         result = subprocess.run(['bash', str(workspace / 'sync.sh'), 'start'],
                                 cwd=workspace, env=env, text=True, capture_output=True, check=True)
         self.assertNotIn('is available', result.stdout)
@@ -744,8 +744,8 @@ class Workflows(unittest.TestCase):
                    XDG_BIN_HOME=str(self.base / 'bin'))
         subprocess.run(['bash', str(self.dx / 'install.sh')], env=env,
                        text=True, capture_output=True, check=True)
-        self.assertFalse((workspace / '.murpiano-dx-version').exists())
-        env['MURPIANO_DX_RELEASE_API'] = 'https://127.0.0.1:1/unreachable'
+        (workspace / '.murpiano-dx-version').unlink(missing_ok=True)
+        env['MURPIANO_DX_UPDATE_API'] = 'https://127.0.0.1:1/unreachable'
         result = subprocess.run(['bash', str(workspace / 'sync.sh'), 'start'],
                                 cwd=workspace, env=env, text=True, capture_output=True, check=True)
         self.assertNotIn('is available', result.stdout)
@@ -767,17 +767,18 @@ class Workflows(unittest.TestCase):
         self.assertIn('Local workspace updated', result.stdout)
         self.assertEqual((workspace / 'global/agent-rules.md').read_text(),
                          'Rules from the fetched release.\n')
-        self.assertEqual((workspace / '.murpiano-dx-version').read_text().strip(), 'v9.9.9')
+        self.assertEqual((workspace / '.murpiano-dx-version').read_text().strip(), self.git(remote, 'rev-parse', 'HEAD').stdout.strip())
 
-    def test_update_with_fetch_latest_resolves_tag_through_the_release_api(self):
+    def test_update_with_fetch_latest_uses_main_without_release_api(self):
         workspace, env = self.build_workspace_and_version('v1.0.0')
         remote = self.build_tagged_remote('v9.9.9')
         env['MURPIANO_DX_REMOTE'] = str(remote)
-        env['MURPIANO_DX_RELEASE_API'] = self.fake_release('v9.9.9')
+        env['MURPIANO_DX_UPDATE_API'] = 'file:///unavailable-release-api'
         result = subprocess.run(['python3', str(self.dx / 'sync.py'), 'update', '--fetch', 'latest'],
                                 cwd=self.dx, env=env, text=True, capture_output=True, check=True)
         self.assertIn('Local workspace updated', result.stdout)
-        self.assertEqual((workspace / '.murpiano-dx-version').read_text().strip(), 'v9.9.9')
+        self.assertEqual((workspace / '.murpiano-dx-version').read_text().strip(),
+                         self.git(remote, 'rev-parse', 'HEAD').stdout.strip())
 
     def test_setup_upgrades_old_runtime_without_overwriting_personal_rules(self):
         workspace = self.base / 'old workspace'

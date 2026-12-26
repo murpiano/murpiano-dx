@@ -61,17 +61,14 @@ there, e.g. `repo-readme/templates/README.md`); `defaults/` stays additive
 (existing files there are never overwritten) — those are project-scaffold
 starting points an owner is expected to adjust per project.
 
-Any workspace — not only this maintainer checkout — is told about a newer release on
-its own. Every `sync.sh start` compares the workspace's recorded version
-(`<workspace>/.murpiano-dx-version`, written by `install.sh`/`sync.sh update`) against
-the latest GitHub release of `murpiano/murpiano-dx`. When a newer one exists, the
-command's own output carries a notice: the new version, a short summary of what
-changed, a link to the full release notes, and the exact update command. On seeing
-that notice, explain it to the user in your own words and ask whether to update before
-continuing — never run the update without asking. The notice itself says how:
-`bash sync.sh update --fetch <tag>` (or `--fetch latest`) clones that release from
-GitHub into a temporary directory and updates the workspace from it — no local
-`murpiano-dx` checkout is needed for this path.
+Framework updates follow the current `main` revision, without GitHub Releases.
+`sync.sh start` compares the recorded source commit in `.murpiano-dx-version`
+with GitHub's `commits/main` endpoint. If an update is available, explain the
+latest commit and ask before updating. Use `bash sync.sh update --fetch main`;
+`--fetch latest` remains an alias for `main`. Explicit Git revisions are also
+supported. After updating, check the project's profile for newly available
+steps. Release tooling under `skills/repo-release/` remains available for
+connected projects that actually need releases.
 
 Agents this framework talks to are listed in `global/agent-profiles.json` (command, label,
 env var, default instructions directory, filename). It currently ships Codex and Claude

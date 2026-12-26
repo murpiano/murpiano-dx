@@ -1,4 +1,49 @@
 {
+  "workflow": {
+    "number": "Workflow",
+    "name": "New full application",
+    "rows": [
+      {
+        "field": "1. Select the stack",
+        "value": "Choose the platform and renderer. Default for new React web renderers: shadcn/ui + Tailwind. Preserve existing project stacks.",
+        "skills": [
+          "frontend-stack-selection",
+          "frontend-design-system"
+        ]
+      },
+      {
+        "field": "2. Design in Penpot",
+        "value": "Create shared tokens, reusable components, states and responsive screens before screen implementation. Verify token bindings and component instances.",
+        "skills": [
+          "frontend-penpot"
+        ]
+      },
+      {
+        "field": "3. Implement and compare",
+        "value": "Build from the mockups. Reuse component variants and exported tokens; compare running screens at matching viewports. Native toolkits share tokens and design, with separate widgets.",
+        "skills": [
+          "frontend-project-setup",
+          "frontend-web-styles-tailwind"
+        ]
+      },
+      {
+        "field": "4. Verify before release",
+        "value": "Required acceptance: LCP <= 2.5s, INP <= 200ms, CLS <= 0.1; WCAG 2.2 AA; critical flows and target browsers/devices. Lab Lighthouse Performance >= 90 is a project budget. Field metrics require real-user evidence.",
+        "skills": [
+          "frontend-quality",
+          "frontend-performance",
+          "frontend-accessibility"
+        ]
+      },
+      {
+        "field": "Interaction mode",
+        "value": "Learning explains each decision; co-pilot confirms steps; autonomous performs the checks within the authorized scope. Report missing access and untested areas. Checks are part of delivery.",
+        "skills": [
+          "project-profile"
+        ]
+      }
+    ]
+  },
   "sections": [
     {
       "number": "1",
@@ -166,14 +211,14 @@
         },
         {
           "field": "Design system / shared components",
-          "value": "none — feature-local only / shared component library (name its location)",
+          "value": "shadcn/ui foundation + shared UI location; Penpot file and component mapping; custom components feature-local until promoted",
           "skills": [
             "frontend-design-system"
           ]
         },
         {
           "field": "Styling approach",
-          "value": "CSS Modules / Tailwind / SCSS+BEM / CSS-in-JS (Emotion, styled-components) / vanilla-extract",
+          "value": "Tailwind + shadcn/ui (new React web-rendered apps) / existing project approach; canonical token source and export mapping",
           "skills": [
             "frontend-styling-concept"
           ]
@@ -548,7 +593,7 @@
       "rows": [
         {
           "field": "Performance budget",
-          "value": " ",
+          "value": "LCP <= 2.5s, INP <= 200ms, CLS <= 0.1 at field p75; lab profiles, Lighthouse budget and bundle budget; see `frontend-quality`",
           "skills": [
             "frontend-performance"
           ]
@@ -576,7 +621,7 @@
         },
         {
           "field": "Security / compliance (ask explicitly — see project-profile/SKILL.md)",
-          "value": "152-ФЗ / GDPR / CCPA-CPRA / HIPAA / SOC2 / none stated",
+          "value": "152-FZ / GDPR / CCPA-CPRA / HIPAA / SOC2 / none stated",
           "skills": [
             "repo-hosting"
           ]
@@ -673,7 +718,7 @@
       "name": "frontend-design-system",
       "description": "Use when deciding whether a component should move from feature-local to a shared design-system tier, where shared components live, or how to shape a shared component's variant API. Not about design tokens themselves (frontend-styling-concept) or Storybook/component-workshop tooling (frontend-component-workshop) — this is the promotion rule and the API shape for what's promoted.",
       "basis_date": "2026-11-13",
-      "default": "— matches frontend-styling-concept's actual recorded default (CSS Modules), not a second, conflicting styling system |",
+      "default": "shadcn/ui + Tailwind for new React web renderers; custom business components stay feature-local until promoted.",
       "path": "skills/frontend-design-system/SKILL.md"
     },
     "frontend-feature-flags": {
@@ -711,12 +756,33 @@
       "default": null,
       "path": "skills/frontend-motion/SKILL.md"
     },
+    "frontend-penpot": {
+      "name": "frontend-penpot",
+      "description": "Create and maintain Penpot mockups, token bindings, reusable components and implementation handoff for a full frontend application. Reuse an existing design system for scoped UI changes.",
+      "basis_date": "2026-12-26",
+      "default": "Penpot mockups with bound tokens and reusable component instances before full application screen implementation.",
+      "path": "skills/frontend-penpot/SKILL.md"
+    },
     "frontend-performance": {
       "name": "frontend-performance",
-      "description": "Use when adding a dependency, a heavy visual feature (map, 3D, chart, animation-heavy view), or a new route — anything that can grow the bundle or slow first render. Not about CI build speed or backend latency.",
+      "description": "Use when adding a dependency, a heavy visual feature (map, 3D, chart, animation-heavy view), or a new route — anything that can grow the bundle or slow first render. Also use when setting new web application acceptance budgets or preparing a release. Not about CI build speed or backend latency.",
       "basis_date": "2026-11-10",
       "default": null,
       "path": "skills/frontend-performance/SKILL.md"
+    },
+    "frontend-project-setup": {
+      "name": "frontend-project-setup",
+      "description": "Use when starting a brand-new frontend application from scratch, after stack-selection has already decided the platform (web, Electron, Tauri, React Native, or another native UI platform) — laying down the styling architecture for that platform. Not for adding a feature or component to an already-set-up project. Not for backend/API/database projects.",
+      "basis_date": null,
+      "default": null,
+      "path": "skills/frontend-project-setup/SKILL.md"
+    },
+    "frontend-quality": {
+      "name": "frontend-quality",
+      "description": "Establish and verify web application acceptance checks for loading, responsiveness, accessibility, browser compatibility and critical user flows before release. Scale regression checks to the change.",
+      "basis_date": "2026-12-26",
+      "default": "required pre-release web acceptance; separate reproducible lab checks from field evidence.",
+      "path": "skills/frontend-quality/SKILL.md"
     },
     "frontend-resilience": {
       "name": "frontend-resilience",
@@ -773,6 +839,13 @@
       "basis_date": "2026-11-13",
       "default": "CSS light-dark() + color-scheme, not duplicated token sets",
       "path": "skills/frontend-theming/SKILL.md"
+    },
+    "frontend-web-styles-tailwind": {
+      "name": "frontend-web-styles-tailwind",
+      "description": "Style new React browser, Electron or Tauri applications with Tailwind and shadcn/ui using shared design tokens. Preserve an existing project's chosen styling system.",
+      "basis_date": "2026-12-26",
+      "default": "Tailwind + shadcn/ui using canonical semantic tokens for new React web renderers.",
+      "path": "skills/frontend-web-styles-tailwind/SKILL.md"
     },
     "project-profile": {
       "name": "project-profile",

@@ -71,10 +71,29 @@ def skill_detail(name):
 
 def main():
     sections = parse_profile()
-    skill_names = sorted({s for section in sections for row in section['rows'] for s in row['skills']})
+    workflow = {
+        'number': 'Workflow', 'name': 'New full application', 'rows': [
+            {'field': '1. Select the stack',
+             'value': 'Choose the platform and renderer. Default for new React web renderers: shadcn/ui + Tailwind. Preserve existing project stacks.',
+             'skills': ['frontend-stack-selection', 'frontend-design-system']},
+            {'field': '2. Design in Penpot',
+             'value': 'Create shared tokens, reusable components, states and responsive screens before screen implementation. Verify token bindings and component instances.',
+             'skills': ['frontend-penpot']},
+            {'field': '3. Implement and compare',
+             'value': 'Build from the mockups. Reuse component variants and exported tokens; compare running screens at matching viewports. Native toolkits share tokens and design, with separate widgets.',
+             'skills': ['frontend-project-setup', 'frontend-web-styles-tailwind']},
+            {'field': '4. Verify before release',
+             'value': 'Required acceptance: LCP <= 2.5s, INP <= 200ms, CLS <= 0.1; WCAG 2.2 AA; critical flows and target browsers/devices. Lab Lighthouse Performance >= 90 is a project budget. Field metrics require real-user evidence.',
+             'skills': ['frontend-quality', 'frontend-performance', 'frontend-accessibility']},
+            {'field': 'Interaction mode',
+             'value': 'Learning explains each decision; co-pilot confirms steps; autonomous performs the checks within the authorized scope. Report missing access and untested areas. Checks are part of delivery.',
+             'skills': ['project-profile']}
+        ]}
+    skill_names = sorted({s for section in [workflow, *sections]
+                          for row in section['rows'] for s in row['skills']})
     skills = {name: skill_detail(name) for name in skill_names}
     skills = {k: v for k, v in skills.items() if v}
-    out = {'sections': sections, 'skills': skills}
+    out = {'workflow': workflow, 'sections': sections, 'skills': skills}
     out_path = ROOT / 'docs/demo-data.json'
     out_path.parent.mkdir(exist_ok=True)
     out_path.write_text(json.dumps(out, indent=2, ensure_ascii=False))

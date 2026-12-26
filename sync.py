@@ -109,12 +109,12 @@ def copy_missing_tree(source, target, skip=()):
 
 
 def git_describe(repo):
-    """Latest v*.*.* tag reachable from repo's HEAD, or '' if not resolvable."""
+    """Record the exact source revision; framework delivery follows main."""
     result = subprocess.run(
-        ['git', '-C', str(repo), 'describe', '--tags', '--abbrev=0',
-         '--match', 'v[0-9]*.[0-9]*.[0-9]*'],
+        ['git', '-C', str(repo), 'rev-parse', '--verify', 'HEAD'],
         text=True, capture_output=True, check=False)
     return result.stdout.strip() if result.returncode == 0 else ''
+
 
 
 def bootstrap_workspace_files(update_runtime=False, source_root=None):
@@ -205,8 +205,8 @@ def update_workspace(source_root=None):
     workspace. defaults/ stays additive (copy_missing_tree never overwrites a
     file that already exists there) - those are project-scaffold starting
     points owners are expected to adjust per project, unlike skills/.
-    source_root defaults to this checkout; pass a fetched release checkout to
-    update from a GitHub tag instead (see fetch_release_checkout).
+    source_root defaults to this checkout; pass a fetched checkout to
+    update from main or an explicit revision instead (see fetch_release_checkout).
     """
     source_root = source_root or SOURCE_ROOT
     if DATA_ROOT.resolve() == source_root.resolve():
@@ -225,96 +225,67 @@ def update_workspace(source_root=None):
     update_skills_tree(source_root / 'skills', DATA_ROOT / 'skills')
 
 
-def semver_tuple(tag):
-    """(major, minor, patch) from a 'v1.2.3'-style tag; non-digits stop each part."""
-    parts = []
-    for part in tag.lstrip('v').split('.')[:3]:
-        digits = ''
-        for char in part:
-            if not char.isdigit():
-                break
-            digits += char
-        parts.append(int(digits) if digits else 0)
-    parts += [0] * (3 - len(parts))
-    return tuple(parts)
-
-
-def latest_github_release():
-    """{'tag_name', 'body', 'html_url'} for the repo's latest release, or None.
-
-    A network or parsing failure returns None; callers treat this path as
-    best-effort and never let it block or fail a session.
-    """
+def latest_github_revision():
+    """Best-effort main revision and commit summary; never block a session."""
     import urllib.request
-    url = os.environ.get('MURPIANO_DX_RELEASE_API',
-                         f'https://api.github.com/repos/{GITHUB_REPO}/releases/latest')
+    url = os.environ.get('MURPIANO_DX_UPDATE_API',
+                         f'https://api.github.com/repos/{GITHUB_REPO}/commits/main')
     try:
         with urllib.request.urlopen(url, timeout=3) as response:
             data = json.loads(response.read())
-        return {'tag_name': data['tag_name'], 'body': data.get('body') or '',
+        sha = data['sha']
+        if not isinstance(sha, str) or not re.fullmatch(r'[0-9a-f]{40}', sha):
+            return None
+        return {'sha': sha, 'summary': data['commit']['message'].splitlines()[0],
                 'html_url': data.get('html_url', '')}
-    except (OSError, ValueError, KeyError):
+    except (OSError, ValueError, KeyError, TypeError, IndexError):
         return None
 
 
-def resolve_release_tag(tag):
-    """Pass an explicit tag through; resolve 'latest' via the GitHub API."""
-    if tag != 'latest':
-        return tag
-    release = latest_github_release()
-    if release is None:
-        raise RuntimeError(f'Could not resolve the latest release of {GITHUB_REPO}.')
-    return release['tag_name']
-
-
 @contextmanager
-def fetch_release_checkout(tag):
-    """A shallow clone of this repo at `tag`, removed when the block exits."""
-    tag = resolve_release_tag(tag)
+def fetch_release_checkout(ref):
+    """Temporary checkout of main, or an explicitly requested Git revision.
+
+    Keep the internal name for compatibility with existing workspace code.
+    'latest' is a compatibility alias for main; no Release API is used.
+    """
+    ref = 'main' if ref == 'latest' else ref
+    if not ref or ref.startswith('-') or any(c.isspace() for c in ref):
+        raise RuntimeError('Expected a Git branch, tag or commit revision.')
     remote = os.environ.get('MURPIANO_DX_REMOTE', f'https://github.com/{GITHUB_REPO}.git')
     with tempfile.TemporaryDirectory(prefix='murpiano-dx-fetch-') as tmp:
-        result = subprocess.run(
-            ['git', 'clone', '--quiet', '--depth', '1', '--branch', tag, remote, tmp],
-            text=True, capture_output=True, check=False)
-        if result.returncode:
-            raise RuntimeError(f'Could not fetch {GITHUB_REPO}@{tag}: '
-                               f'{result.stderr.strip() or "git clone failed"}')
+        for command in (
+                ['git', 'clone', '--quiet', '--depth', '1', '--no-checkout', remote, tmp],
+                ['git', '-C', tmp, 'fetch', '--quiet', '--depth', '1', 'origin', ref],
+                ['git', '-C', tmp, 'checkout', '--quiet', '--detach', 'FETCH_HEAD']):
+            result = subprocess.run(command, text=True, capture_output=True, check=False)
+            if result.returncode:
+                raise RuntimeError(f'Could not fetch {GITHUB_REPO}@{ref}: '
+                                   f'{result.stderr.strip() or "git fetch failed"}')
         yield Path(tmp)
 
 
 def check_for_update():
-    """A one-line notice for the agent when a newer release exists, else None.
-
-    Best-effort: without a recorded local version, or on any network/parsing
-    failure, returns None silently. Never raises.
-    """
+    """Notice when main differs from the installed source revision."""
     version_file = DATA_ROOT / VERSION_MARKER
     if not version_file.is_file():
         return None
     current = version_file.read_text().strip()
     if not current:
         return None
-    release = latest_github_release()
-    if release is None:
+    latest = latest_github_revision()
+    if latest is None or latest['sha'] == current:
         return None
-    latest = release['tag_name']
-    if semver_tuple(latest) <= semver_tuple(current):
-        return None
-    notes = release['body'].strip()
-    summary = notes[:400] + ('…' if len(notes) > 400 else '')
     return (
-        f'murpiano-dx {latest} is available (this workspace is on {current}). '
-        'Tell the user what changed and ask whether to update before continuing; '
-        f'do not update without asking. Summary:\n{summary}\n'
-        f'Full notes: {release["html_url"]}\n'
-        f'To update: bash sync.sh update --fetch {latest}\n'
-        'After updating, this release may add a project-profile.md row, a '
-        'hook, or a check this project connected before it existed - do not '
-        'just update the workspace and move on. Check the current project\'s '
-        'own .agents/project-profile.md against the refreshed '
-        'skills/project-profile/templates/project-profile.md (see '
-        'project-profile/SKILL.md -> "Keeping it current") and offer to fold '
-        'in anything the project never got asked about, in the same task.'
+        f'murpiano-dx main@{latest["sha"][:12]} is available '
+        f'(this workspace is on {current}). '
+        'Tell the user what changed and ask whether to update; '
+        f'do not update without asking. Latest commit: {latest["summary"][:400]}\n'
+        f'Source: {latest["html_url"]}\n'
+        'To update: bash sync.sh update --fetch main\n'
+        'After updating, compare the current project profile with the refreshed '
+        'skills/project-profile/templates/project-profile.md and offer to '
+        'complete missing decisions and checks in the same task.'
     )
 
 
@@ -850,8 +821,8 @@ def main():
     parser.add_argument('--local', action='store_true', help='Check project state without network sync (start only)')
     parser.add_argument('--kysaro', choices=['approved', 'declined', 'enabled'],
                         help='Record the owner decision or verify completed setup (init only)')
-    parser.add_argument('--fetch', metavar='TAG',
-                        help='With update: fetch TAG ("latest" or "vX.Y.Z") from GitHub '
+    parser.add_argument('--fetch', metavar='REF',
+                        help='With update: fetch main (or an explicit Git revision) from GitHub '
                              'instead of using this checkout as the source')
     args = parser.parse_args()
     if args.template and args.mode != 'check-readme':

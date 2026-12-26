@@ -12,6 +12,8 @@ shared UI or deployment materially changes. Use this with
 [frontend-accessibility](../frontend-accessibility/SKILL.md) and
 [frontend-testing](../frontend-testing/SKILL.md).
 
+**Default:** required pre-release web acceptance; separate reproducible lab checks from field evidence.
+
 ## Acceptance baseline
 
 | Area | Target | Evidence |

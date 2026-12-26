@@ -5,6 +5,8 @@ description: Create and maintain Penpot mockups, token bindings, reusable compon
 
 # Penpot design workflow
 
+**Default:** Penpot mockups with bound tokens and reusable component instances before full application screen implementation.
+
 ## Trigger and boundary
 
 For a new full application, create the Penpot design before implementing

@@ -58,6 +58,7 @@
     overflow: hidden;
   }
   .section-head {
+    width: 100%; border: 0; color: inherit; font-family: inherit; text-align: left;
     padding: 12px 16px;
     background: var(--panel-2);
     font-weight: 600;
@@ -92,6 +93,8 @@
     cursor: pointer;
     text-decoration: none;
   }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
   .skill-chip:hover { background: var(--accent-dim); color: #fff; }
   .skill-chip.active { background: var(--accent); color: #0f1115; border-color: var(--accent); }
   .no-skill { color: var(--text-dim); font-size: 0.78rem; font-style: italic; }
@@ -118,7 +121,7 @@
   #panel a.src-link { color: var(--accent); text-decoration: none; font-size: 0.8rem; }
   #panel a.src-link:hover { text-decoration: underline; }
   #panel .close-btn {
-    display: none;
+    float: right; background: none; border: 0; color: var(--text); cursor: pointer;
   }
 
   @media (max-width: 900px) {
@@ -173,15 +176,15 @@
 <header>
   <h1>murpiano-dx — pipeline graph</h1>
   <p>
-    Every row below is a field of a real project's <code>.agents/project-profile.md</code>.
+    Start with the application workflow, then explore the real <code>.agents/project-profile.md</code> fields.
     Each row's <strong>value</strong> column is its real option set; its <strong>skill chip(s)</strong>
     link to the skill that owns the decision — click one to see that skill's description, its
     default (if it states one), and when its external justification was last checked.
   </p>
   <div class="meta">
-    One-time snapshot, not a live view. Source:
+    Generated from the current source on every deployment. Source:
     <a href="https://github.com/murpiano/murpiano-dx" target="_blank" rel="noopener">murpiano/murpiano-dx</a>
-    · generated from
+    &emsp; generated from
     <a href="https://github.com/murpiano/murpiano-dx/blob/main/skills/project-profile/templates/project-profile.md" target="_blank" rel="noopener">project-profile.md</a>
   </div>
 </header>
@@ -194,18 +197,18 @@
 </main>
 <div id="overlay"></div>
 
-<footer>
-  83 rows across 7 sections, referencing 34 skills. Rows with no skill chip are owner-filled free text
-  with no governing skill (e.g. a project's own name).
-</footer>
+<footer id="summary"></footer>
 
 <script>
 const REPO = "https://github.com/murpiano/murpiano-dx/blob/main/";
 
 async function main() {
   const res = await fetch("demo-data.json");
+  if (!res.ok) throw new Error('Could not load pipeline data.');
   const data = await res.json();
-  renderSections(data.sections);
+  renderSections([data.workflow, ...data.sections]);
+  const rows = data.sections.reduce((sum, section) => sum + section.rows.length, 0);
+  document.getElementById("summary").textContent = `${rows} profile rows across ${data.sections.length} sections, referencing ${Object.keys(data.skills).length} skills. Workflow steps are shown separately above.`;
   window.__skills = data.skills;
   document.querySelectorAll(".skill-chip").forEach(chip => {
     chip.addEventListener("click", () => showSkill(chip.dataset.skill));
@@ -231,7 +234,7 @@ function renderSections(sections) {
     el.className = "section";
     const rowsHtml = section.rows.map(row => {
       const skillsHtml = row.skills.length
-        ? row.skills.map(s => `<span class="skill-chip" data-skill="${escapeAttr(s)}">${escapeHtml(s)}</span>`).join("")
+        ? row.skills.map(s => `<button type="button" class="skill-chip" data-skill="${escapeAttr(s)}" aria-controls="panel" aria-expanded="false">${escapeHtml(s)}</button>`).join("")
         : `<span class="no-skill">no governing skill</span>`;
       return `<tr>
         <td class="field">${escapeHtml(row.field)}</td>
@@ -240,14 +243,15 @@ function renderSections(sections) {
       </tr>`;
     }).join("");
     el.innerHTML = `
-      <div class="section-head">
+      <button type="button" class="section-head" aria-expanded="true">
         <span>${section.number}. ${escapeHtml(section.name)}</span>
         <span class="count">${section.rows.length} rows <span class="chev">▾</span></span>
-      </div>
+      </button>
       <table class="rows"><tbody>${rowsHtml}</tbody></table>
     `;
     el.querySelector(".section-head").addEventListener("click", () => {
-      el.classList.toggle("collapsed");
+      const collapsed = el.classList.toggle("collapsed");
+      el.querySelector(".section-head").setAttribute("aria-expanded", String(!collapsed));
     });
     root.appendChild(el);
   });
@@ -285,13 +289,24 @@ function showSkill(name) {
     `;
     panel.querySelector(".close-btn").addEventListener("click", closePanel);
   }
+  if (window.__activeChip) window.__activeChip.setAttribute("aria-expanded", "false");
+  window.__activeChip = document.activeElement;
+  if (window.__activeChip.matches(".skill-chip")) window.__activeChip.setAttribute("aria-expanded", "true");
   panel.classList.add("open");
+  panel.querySelector(".close-btn")?.focus();
   document.getElementById("overlay").classList.add("open");
 }
 
 function closePanel() {
   document.getElementById("panel").classList.remove("open");
   document.getElementById("overlay").classList.remove("open");
+  document.querySelectorAll(".skill-chip.active").forEach(chip => chip.classList.remove("active"));
+  if (window.__activeChip) {
+    window.__activeChip.setAttribute("aria-expanded", "false");
+    window.__activeChip.focus();
+    window.__activeChip = null;
+  }
+  document.getElementById("panel").innerHTML = '<p class="placeholder">Click a skill chip to inspect its decision.</p>';
 }
 
 function escapeHtml(s) {
@@ -299,7 +314,18 @@ function escapeHtml(s) {
 }
 function escapeAttr(s) { return escapeHtml(s); }
 
-main();
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closePanel();
+  if (event.key === "Tab" && window.matchMedia("(max-width: 900px)").matches && document.getElementById("panel").classList.contains("open")) {
+    const items = [...document.querySelectorAll('#panel button, #panel a[href]')];
+    const first = items[0], last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  }
+});
+main().catch(error => {
+  document.getElementById("sections").textContent = error.message + ' Reload the page to retry.';
+});
 </script>
 </body>
 </html>

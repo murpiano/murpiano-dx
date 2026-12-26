@@ -11,6 +11,8 @@ projects retain [frontend-web-styles](../frontend-web-styles/SKILL.md) unless
 migration is explicitly in scope. Non-React projects choose a compatible
 component implementation explicitly; do not introduce React solely for shadcn.
 
+**Default:** Tailwind + shadcn/ui using canonical semantic tokens for new React web renderers.
+
 ## Implementation contract
 
 - Read current official installation/theming documentation for the selected
